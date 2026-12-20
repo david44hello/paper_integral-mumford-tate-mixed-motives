@@ -1,0 +1,277 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bounded-degree residual equations of reduced matrix images from integral equations"
+  description: >-
+    Formalizes in Lean 4 the conditional bidirectional deduction of
+    Proposition 2.1 (prop:residual) from D. Goel, "Integral Mumford–Tate
+    Conjecture Proven for Mixed Motives" (v1, Concept DOI
+    10.5281/zenodo.25461763, version v1 DOI 10.5281/zenodo.25461764, Section 2,
+    lines 189-195 and 582-702). Given a matrix dimension n, a fixed
+    nonnegative degree D, a set Gpts of rational matrix pairs (g, gInv), a
+    family redImage of mod-ℓ reduced matrix-pair sets, and the explicit
+    hypothesis structure ResidualDegreeInputs n D Gpts redImage, there exists
+    a threshold N₀ (depending on D and the data) such that for every prime
+    ℓ >= N₀ and every formal polynomial f in P_D(𝔽_ℓ) in two independent
+    n × n matrix variables (X, Z), f vanishes pointwise on redImage ℓ if and
+    only if f is the mod-ℓ reduction of an integral polynomial fZ in I_D(G)
+    vanishing pointwise on Gpts. Formally, ResidualDegreeInputs requires
+    identity-pair membership and reversed second-coordinate multiplication
+    (p.1 * q.1, q.2 * p.2) on redImage ℓ without separately enforcing mutual
+    inverses; interpreting pairs as a matrix and its inverse (g, g⁻¹) over a
+    fixed finite extension F/K independent of D belongs to the paper's
+    application.
+    The converse direction uses the local integral ring R_loc ℓ (modeled on
+    ℤ_ℓ) embedding injectively into K_loc ℓ (ℚ_ℓ) with residue map toRes ℓ
+    and base-change vanishing on G_loc_pts ℓ, without assuming rational
+    approximation. The hard forward direction proves Künneth (6q, 4q)
+    degree/twist equalization (kunneth_residual_equalization), constructs the
+    mod-ℓ pullback residual submodule Δ_ℓ along the cleared presentation ψ,
+    proves Δ_ℓ is Galois-stable and killed by the identity-evaluation row λ,
+    applies the proved mixed two-prime transport deduction (Lemma 2.2) and
+    one-row affine kernel theorem (Lemma 2.3, constructing the translated
+    row-kernel submodule and proving its Lagrange cardinality contradiction),
+    lifts across the saturated lattice intersection (lattice_inter_mod_prime)
+    with finite cokernel control, and applies dyadic row evaluation together
+    with Zariski density of the K2-valued dyadic orbit to conclude that the
+    lifted integral polynomial vanishes on Gpts.
+    In the paper, these inputs are interpreted over a fixed finite extension
+    F/K independent of D as in Proposition 1.2; this standalone comparison
+    certifies only the conditional deduction of Proposition 2.1 from
+    ResidualDegreeInputs. It does not construct mixed motives, étale
+    cohomology, geometric frames, or affine realizations in Lean, does not
+    prove the cited external estimates, does not cover Theorem 1.1 or
+    Theorem 4.1, and makes no unconditional motivic claim. Other modules in
+    the repository covering Sections 1, 3, and 4 (and the full 26-target
+    comparison in comparator_full.json) are retained outside this comparison.
+  authors:
+    - "Dave Goel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dave Goel"
+
+classification:
+  arxiv: ["math.NT", "math.AG"]
+  msc2020: ["14C30", "11F80", "14C15", "14F20"]
+
+sources:
+  - title: "Integral Mumford–Tate Conjecture Proven for Mixed Motives"
+    authors:
+      - "Dave Goel"
+    id: "10.5281/zenodo.25461763"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25461764"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the conditional bidirectional deduction of Proposition 2.1
+      (prop:residual, Section 2, lines 189-195 and 582-702 of public v1,
+      December 20, 2026), deriving internally the Künneth (6q, 4q)
+      equalization, lattice-intersection mod-prime lifting, Lemma 2.2 mixed
+      transport deduction (admissibility of lifted tests, scale/endpoint and
+      concentration-decay bounds), and Lemma 2.3 one-row kernel contradiction
+      from ResidualDegreeInputs. Sections 1, 3, and 4 (Proposition 1.2,
+      Lemmas 3.1-3.3, Theorem 1.1, and Theorem 4.1) and geometric realization
+      constructions are outside this comparison.
+    author_endorsement: "participated"
+  - title: "A relative Grothendieck–André period theorem for arbitrary mixed Nori motives"
+    authors:
+      - "C. D. Long"
+      - "A.-A. Le Blanc"
+    id: "https://hexagonmath.org/2612.01663v1"
+    type: "paper"
+    location: "Lemma 4.1, December 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): cited in Section 2 for the
+      smooth affine cohomology presentation of bounded-degree polynomial
+      spaces motivating mkAffine, sublatticeA, and psi in ResidualDegreeInputs.
+    author_endorsement: "not-contacted"
+  - title: "Mixed Mumford–Tate comparison at every prime from affine monodromy over Q"
+    authors:
+      - "S. Barez"
+    id: "https://hexagonmath.org/2612.04513v1"
+    type: "paper"
+    location: "Section 4.1 and Lemma 4.1, 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): cited in Section 2 for
+      specialization to a number field preserving dyadic Zariski closure and
+      keeping specialized images inside generic images, motivating
+      spec_gal_mem_redImage, psi_mod_equivariant, and dyadic_orbit_zariski_dense.
+    author_endorsement: "not-contacted"
+  - title: "The integral Mumford–Tate conjecture holds across all primes; arithmetic Brauer groups are finite"
+    authors:
+      - "Dave Goel"
+    id: "10.5281/zenodo.25458407"
+    type: "paper"
+    location: "Proposition 3.2, Lemma 4.2, Sections 4.1, 4.3, 5.1, pp. 17-26, 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): cited for general
+      finite-coefficient affine-pencil realization, common saturated markings,
+      CRT, enlarged restriction, pure-seed concentration/selection estimates,
+      container descent, and wire-size laws motivating PureSeedModel and
+      OneRowKernelInputs inside ResidualDegreeInputs.
+    author_endorsement: "participated"
+  - title: "Monodromy and algebraic relations among periods"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf"
+    type: "paper"
+    location: "Lemma 8.1, Proposition 8.2, Section 5.1, Theorems 5.2 and 5.4, Section 9.3, Proposition 11.2, December 11, 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): unpublished preprint cited
+      for the one-variable pure seed variation presenting Y = T_1 / T_0,
+      dyadic arithmetic compatibility, the two conditioned cusp frames on a
+      preserved chain with trivial quotient monodromy (pp. 71-72), and
+      subgroup/quotient size principles motivating PureSeedModel.
+    author_endorsement: "not-contacted"
+  - title: "Adelic comparison for tensors and Hodge filtrations"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+    type: "paper"
+    location: "Corollary G.11 and Theorem G.12, December 11, 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): unpublished preprint cited
+      for binary subband resolution and pure-variation concentration estimates
+      motivating pure_seed_selection in PureSeedModel.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the conditional bidirectional deduction of Proposition 2.1
+    (prop:residual) alone: for fixed matrix dimension n, fixed nonnegative
+    degree D, rational point set Gpts, reduced image family redImage, and
+    explicit ResidualDegreeInputs, there exists N₀ (depending on D and the
+    data) such that for all primes ℓ >= N₀, every polynomial f in P_D(𝔽_ℓ)
+    vanishes on redImage ℓ if and only if f is the reduction of an integral
+    polynomial in I_D(G) vanishing on Gpts.
+    The standalone RegistryChallenge imports Mathlib only and defines the
+    bounded-degree polynomial and equation submodules together with explicit
+    affine-comparison hypothesis
+    structures (AffineCohomologySetup, TwoPrimeSequence, PureSeedModel,
+    OneRowKernelInputs, ResidualDegreeInputs); its single sorry placeholder is
+    the intentional Challenge hole checked by Comparator against
+    RegistrySolution (which privately imports MixedMumfordTate and contains
+    zero sorry). Does not construct mixed motives, étale cohomology, geometric
+    frames, or integral realizations in Lean, does not prove the cited
+    external theorems, excludes Theorem 1.1 and Theorem 4.1, and makes no
+    unconditional motivic claim. Additional library modules in MixedMumfordTate
+    covering Sections 1, 3, and 4, the full 26-target comparison
+    (comparator_full.json), and compatibility witnesses in Supporting.lean are
+    retained outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "Lean 4 / Lake / Mathlib v4.35.0"
+      tool_setup: >-
+        Under Dave Goel's supervision: (1) the underlying MixedMumfordTate
+        proof library was authored by Google Gemini sessions, independently
+        cold-built and verified by an OpenAI Codex verifier session (native
+        leanchecker and leanchecker-paranoid replays across 15 modules,
+        whole-library export checks across 1,092 distinct safe declarations
+        including standalone NanoDa 0.4.32, and standard, paranoid, and
+        standalone NanoDa 0.4.32 lake comparator runs on all 26 targets), and
+        independently audited for statement, source, and scope fidelity by a
+        separate read-only OpenAI Codex reader session;
+        (2) the standalone Mathlib-only RegistryChallenge, RegistrySolution,
+        comparator.json, and formalization.yaml packaging for Proposition 2.1
+        alone was authored by the retained Google Gemini packaging session,
+        with independent verification, separate read-only scope and signature
+        review, and packaging operations assigned to separate OpenAI Codex
+        sessions (retained verifier, retained independent reader, and separate
+        operator).
+      prompting_notes: >-
+        Iterative statement-lock signature audit, Lean 4 proof and standalone
+        Proposition 2.1 Challenge authoring, and independent verification
+        against pinned Mathlib v4.35.0.
+  notes: >-
+    Dave Goel supervised the project and assumes responsibility for the
+    formalization. Authoring, verification, independent reading, and operator
+    roles were separated as described in automation.methods[0].tool_setup.
+
+fidelity:
+  divergences: >-
+    (1) All geometric realization data and external estimates (Long-Le Blanc
+    affine presentation, Barez specialization and Zariski density, pure-seed
+    chain and conditioned cusp frames, container descent, wire-size laws, and
+    local integral lifts) are quantified over explicitly via
+    ResidualDegreeInputs rather than constructed from Nori motives or étale
+    cohomology in Lean. (2) In the paper, Proposition 2.1 evaluates two matrix
+    variables at a matrix and its inverse (g, g⁻¹) over a fixed finite
+    extension F/K independent of D from Proposition 1.2; in the standalone
+    declaration, the actual binders are n, D, Gpts, redImage, and
+    ResidualDegreeInputs over two independent matrix variables (X, Z),
+    requiring pointwise vanishing on matrix pairs, identity-pair membership,
+    and reversed second-coordinate multiplication at primes without separately
+    enforcing mutual inverses, with the fixed-field inverse-pair motivic
+    specialization serving as the interpretation of those inputs. (3) The
+    converse direction avoids
+    any rational-approximation assumption by using local integral rings
+    R_loc ℓ embedding injectively into characteristic-zero local fields
+    K_loc ℓ with base-change vanishing on G_loc_pts ℓ and residue maps
+    toRes ℓ. (4) In PureSeedModel, seedTransportedSize is normalized relative
+    to the lower-chain reading (T_0 / N_t T_0)^2 at each same marking and flag
+    state, and pure_seed_selection is restricted to monodromy-invariant
+    admissible chain subgroups IsAdmissibleSeedSubgroup.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex"
+  notes: >-
+    Completed prior to this commit: (1) the underlying MixedMumfordTate
+    library and its 26 targets passed independent OpenAI Codex cold-build
+    verification (native leanchecker and leanchecker-paranoid replays across
+    15 modules, 27,948-record whole-library export checks across 1,092
+    distinct safe declarations, and standard/paranoid/standalone-NanoDa-0.4.32
+    lake comparator runs) and a separate independent OpenAI Codex final read;
+    (2) the packaging author verified standalone Mathlib-only compilation of
+    RegistryChallenge.lean, lake comparator acceptance against
+    RegistrySolution.lean on MixedMumfordTate.Registry.proposition_2_1_residual,
+    a negative control with a mutated definition, and #print axioms purity on
+    [propext, Classical.choice, Quot.sound]. Independent cold-build
+    verification and separate final reading of this exact packaged commit are
+    performed separately after the commit is frozen and are not claimed
+    complete inside this file. No external human peer review is claimed.
+
+alignment:
+  namespace: "MixedMumfordTate.Registry"
+  statements:
+    - source: "Proposition 2.1 (v1 manuscript, Section 2, lines 189-195 and 582-702)"
+      lean: "MixedMumfordTate.Registry.proposition_2_1_residual"
+      module: "RegistryChallenge"
+      status: "proved"
+      note: >-
+        Conditional bidirectional equivalence for fixed matrix dimension n and
+        fixed degree D: there exists N₀ (depending on D and the data) such
+        that for every prime ℓ >= N₀ and every polynomial f in P_D(𝔽_ℓ) in
+        two independent n × n matrix variables (X, Z), f vanishes pointwise on
+        redImage ℓ if and only if f is the mod-ℓ reduction of an integral
+        polynomial fZ in I_D(G) vanishing pointwise on Gpts, given
+        ResidualDegreeInputs (requiring identity-pair membership and reversed
+        second-coordinate multiplication on redImage ℓ without separately
+        enforcing mutual inverses). Derives
+        internally Künneth (6q, 4q) equalization, lattice-intersection
+        reduction, Lemma 2.2 mixed transport, and Lemma 2.3 one-row kernel
+        contradiction. The fixed field F/K, mutual-inverse pairs (g, g⁻¹), and
+        motivic realization interpret ResidualDegreeInputs; no unconditional
+        motivic claim is made.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib (v4.35.0). Uses explicit external hypotheses
+  motivated by C. D. Long and A.-A. Le Blanc (2026), S. Barez (2026), D. Goel
+  (2026), and OpenAI (2026).

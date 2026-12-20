@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MixedMumfordTate.proposition_1_2_rational",
+    "MixedMumfordTate.lemma_2_2_affine_transport",
+    "MixedMumfordTate.lemma_2_3_affine_kernel",
+    "MixedMumfordTate.kunneth_residual_equalization",
+    "MixedMumfordTate.lattice_inter_mod_prime",
+    "MixedMumfordTate.proposition_2_1_residual",
+    "MixedMumfordTate.lemma_3_1_graded",
+    "MixedMumfordTate.coset_factorial_power_mem",
+    "MixedMumfordTate.weight_ad_minus_one_bijective",
+    "MixedMumfordTate.commutator_log_totalDegree_le",
+    "MixedMumfordTate.lemma_3_2_logs",
+    "MixedMumfordTate.nilpotent_lcs_surjective",
+    "MixedMumfordTate.unipotent_congruence_lift",
+    "MixedMumfordTate.lemma_3_3_lift",
+    "MixedMumfordTate.subgroup_index_product_bound",
+    "MixedMumfordTate.kunneth_gp_single_scheme",
+    "MixedMumfordTate.topological_group_relative_and_full_openness",
+    "MixedMumfordTate.theorem_1_1_joint",
+    "MixedMumfordTate.theorem_1_1_part1",
+    "MixedMumfordTate.theorem_1_1_part2",
+    "MixedMumfordTate.theorem_1_1_part3",
+    "MixedMumfordTate.section_1_squared_cyclotomic_not_open",
+    "MixedMumfordTate.two_weight_smallest_support",
+    "MixedMumfordTate.theorem_4_1_a_support_and_image",
+    "MixedMumfordTate.pid_kernel_mod_coprime",
+    "MixedMumfordTate.theorem_4_1_b_relations_and_independence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
