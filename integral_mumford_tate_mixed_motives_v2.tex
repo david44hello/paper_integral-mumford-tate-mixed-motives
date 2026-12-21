@@ -5,7 +5,10 @@
 \usepackage[margin=1in]{geometry}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
+\usepackage{xurl}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
 
 \hypersetup{
   pdftitle={Integral Mumford--Tate Conjecture Proven for Mixed Motives},
@@ -30,22 +33,19 @@
 \begin{document}
 
 \maketitle
-
+\thispagestyle{empty}
+\enlargethispage{24pt}
 \begin{center}
 \vspace{-1.2\baselineskip}
 \footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25461764}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
-\vspace{0.5\baselineskip}
+\vspace{0.3\baselineskip}
 
 \begin{abstract}
-For every rational mixed Nori motive over a finitely generated field of characteristic zero, we prove the integral Mumford--Tate conjecture in the sense of uniformly bounded local indices after one finite extension. In every fixed degree, the equations of the residual images modulo sufficiently large primes are precisely the reductions of the integral equations of the Mumford--Tate group. The kernel on the weight-graded object is open in the finite adelic points of the unipotent radical and contains the full integral factors at all sufficiently large primes simultaneously; consequently, adelic openness is equivalent to openness on the graded object. For a finite family of cycles with zero integral Betti class on smooth projective varieties, the joint adelic Abel--Jacobi map over the field cut out by their torsion-free twisted odd cohomologies has open image in the smallest rational Hodge substructure supporting the extension. For a common target we recover all relations modulo every integer prime to one fixed integer from the complex relations modulo torsion. The proof extends the two-prime comparison for projective cohomology to mixed weights and uses commutators with a lift of the weight action to recover the integral unipotent kernel.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+For every rational mixed Nori motive over a finitely generated field of characteristic zero, we prove the integral Mumford--Tate conjecture in the sense of uniformly bounded local indices after one finite extension. In every fixed degree, the equations of the residual images modulo sufficiently large primes are precisely the reductions of the integral equations of the Mumford--Tate group. The kernel on the weight-graded object is open in the finite adelic points of the unipotent radical and contains the full integral factors at all sufficiently large primes simultaneously; consequently, adelic openness is equivalent to openness on the graded object. For a finite family of cycles with zero integral Betti class on smooth projective varieties, the joint adelic Abel--Jacobi map over the field cut out by their torsion-free twisted odd cohomologies has open image in the smallest rational Hodge substructure supporting the extension. For a common target we recover all relations modulo every integer prime to one fixed integer from the complex relations modulo torsion. The proof extends the two-prime comparison for projective cohomology to mixed weights and uses commutators with a lift of the weight action to recover the integral unipotent kernel. These results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/main/timestamps}{timestamp proofs} on GitHub):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-20, 19:53 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v1}
-\item \textbf{2026-12-20, 19:55 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25461764}{doi:10.5281/zenodo.25461764} (latest version at \href{https://doi.org/10.5281/zenodo.25461763}{doi:10.5281/zenodo.25461763}).
-\end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/main/timestamps}{timestamp proofs} on GitHub):\begin{itemize}[leftmargin=1.05em,topsep=1pt,itemsep=0.5pt,parsep=0pt]\raggedright\item \textbf{2026-12-20, 19:53 UTC} --- v1 (GitHub): \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v1}\item \textbf{2026-12-20, 19:55 UTC} --- v1 (Zenodo): \href{https://doi.org/10.5281/zenodo.25461764}{doi:10.5281/zenodo.25461764}\item \textbf{2026-12-21, 00:28 UTC} --- v2 (Zenodo draft reserved; Lean~4 formalization added, math unchanged): \href{https://doi.org/10.5281/zenodo.25467243}{doi:10.5281/zenodo.25467243} (latest version at \href{https://doi.org/10.5281/zenodo.25461763}{doi:10.5281/zenodo.25461763} ) and \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v2}\end{itemize}}
+\footnotetext[2]{These results are verified in Lean 4 given the stated hypotheses described next, checked with \texttt{lake comparator} using \texttt{nanoda} 0.4.32. Lean source: \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v2/lean} Details: the formalization proves all main theorems, propositions, and lemmas of the paper (Theorem~1.1 parts~(1)--(3), Proposition~1.2, Proposition~2.1, Lemmas~2.2, 2.3, 3.1, 3.2, and~3.3, and both parts of Theorem~4.1) together with the squared-cyclotomic non-openness example and twelve supporting algebraic, arithmetic, and topological theorems; cited external results and geometric realization inputs---Barez and Goel Zariski density, the Long--Le Blanc affine presentation, and local lattice stabilization (Section~1), pure-seed concentration, the common two-prime marking and frame estimates, wire-size laws, and local integral residual lifting (Section~2), the projective cohomology index bound, twisted Lang cohomology, smooth lifting, local ultrametric openness, and Gajda--Petersen ambient independence (Section~3), and the exact-kernel Galois and Griffiths pushout realization inputs (Section~4)---enter as explicit typed hypothesis structures with no custom Lean axioms.}
 \footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{The relative image problem}
@@ -1111,7 +1111,7 @@ Smith normal form identifies this kernel with the reduction of $D$.
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{AAA}
 

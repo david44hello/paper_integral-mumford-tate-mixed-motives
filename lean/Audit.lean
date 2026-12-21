@@ -1,0 +1,31 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See LICENSE.
+module
+
+public import MixedMumfordTate.Paper.Statements
+
+#print axioms MixedMumfordTate.proposition_1_2_rational
+#print axioms MixedMumfordTate.lemma_2_2_affine_transport
+#print axioms MixedMumfordTate.lemma_2_3_affine_kernel
+#print axioms MixedMumfordTate.kunneth_residual_equalization
+#print axioms MixedMumfordTate.lattice_inter_mod_prime
+#print axioms MixedMumfordTate.proposition_2_1_residual
+#print axioms MixedMumfordTate.lemma_3_1_graded
+#print axioms MixedMumfordTate.coset_factorial_power_mem
+#print axioms MixedMumfordTate.weight_ad_minus_one_bijective
+#print axioms MixedMumfordTate.commutator_log_totalDegree_le
+#print axioms MixedMumfordTate.lemma_3_2_logs
+#print axioms MixedMumfordTate.nilpotent_lcs_surjective
+#print axioms MixedMumfordTate.unipotent_congruence_lift
+#print axioms MixedMumfordTate.lemma_3_3_lift
+#print axioms MixedMumfordTate.subgroup_index_product_bound
+#print axioms MixedMumfordTate.kunneth_gp_single_scheme
+#print axioms MixedMumfordTate.topological_group_relative_and_full_openness
+#print axioms MixedMumfordTate.theorem_1_1_joint
+#print axioms MixedMumfordTate.theorem_1_1_part1
+#print axioms MixedMumfordTate.theorem_1_1_part2
+#print axioms MixedMumfordTate.theorem_1_1_part3
+#print axioms MixedMumfordTate.section_1_squared_cyclotomic_not_open
+#print axioms MixedMumfordTate.two_weight_smallest_support
+#print axioms MixedMumfordTate.theorem_4_1_a_support_and_image
+#print axioms MixedMumfordTate.pid_kernel_mod_coprime
+#print axioms MixedMumfordTate.theorem_4_1_b_relations_and_independence
