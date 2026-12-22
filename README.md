@@ -2,10 +2,11 @@
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-**Preprint (v3, 19 pages):** [integral_mumford_tate_mixed_motives_v3.pdf](integral_mumford_tate_mixed_motives_v3.pdf) · [integral_mumford_tate_mixed_motives_v3.tex](integral_mumford_tate_mixed_motives_v3.tex)
-**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25461763 (v3: https://doi.org/10.5281/zenodo.25500744 ; v2: https://doi.org/10.5281/zenodo.25467243 ; v1: https://doi.org/10.5281/zenodo.25461764 )
+**Preprint (v4, 19 pages):** [integral_mumford_tate_mixed_motives_v4.pdf](integral_mumford_tate_mixed_motives_v4.pdf) · [integral_mumford_tate_mixed_motives_v4.tex](integral_mumford_tate_mixed_motives_v4.tex)
+**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25461763 (v4: https://doi.org/10.5281/zenodo.25522377 ; v3: https://doi.org/10.5281/zenodo.25500744 ; v2: https://doi.org/10.5281/zenodo.25467243 ; v1: https://doi.org/10.5281/zenodo.25461764 )
 **Hexagon:** https://hexagonmath.org/2612.05194
-**Lean 4 formalization (`v3`, byte-identical to `v2`):** [`lean/`](https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v3/lean)
+**MathPreprints master record:** https://mathpreprints.org/IFTQG.FTYSY
+**Lean 4 formalization (`v4`, `.lean` code unchanged from `v2`):** [`lean/`](https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v4/lean)
 **Timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/main/timestamps)
 
 ## Summary
@@ -14,11 +15,11 @@ Beyond pure cohomology and 1-motives, integral bounds and adelic openness for Ga
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32). 13 of 26 checked statements are proved unconditionally (the Section 1 squared-cyclotomic non-openness example and twelve supporting algebraic, arithmetic, and topological theorems across Theorem 1.1, Proposition 2.1, Lemmas 3.2–3.3, and Theorem 4.1), and 13 (Theorem 1.1 jointly and parts (1)–(3), Proposition 1.2, Proposition 2.1, Lemmas 2.2, 2.3, 3.1, 3.2, and 3.3, and Theorem 4.1 parts (a) and (b)) are proved from explicit cited external results and geometric realization inputs (Barez and Goel Zariski density, Long–Le Blanc affine presentation, local lattice stabilization, pure-seed comparison, common two-prime marking and cusp-frame estimates, wire-size laws, local integral residual lifting, projective cohomology index bound, twisted Lang cohomology, Hensel smooth lifting, local ultrametric exponential openness, Gajda–Petersen ambient independence, and exact-kernel Galois and Griffiths pushout realization inputs) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). See the `lean/` directory for the statement-by-statement map and verification guide.
+Lean 4 source: https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v4/lean (checked with `lake comparator` using `nanoda` 0.4.32). 13 of 26 checked statements prove supporting algebraic, arithmetic, and topological implications (including a quotient model of the Section 1 squared-cyclotomic example, with three supporting statements taking abstract residual, congruence-lift, and smallest-support structure laws), and 13 prove abstract conditional versions of Theorem 1.1 jointly and parts (1)–(3), Propositions 1.2 and 2.1, Lemmas 2.2, 2.3, and 3.1–3.3, and Theorem 4.1 parts (a) and (b), from cited results, standard facts, geometric realization data, and intermediate arguments of this paper (including the affine two-prime selection, container descent, and packet construction, wire-size comparisons, specialization, graded-image and local exponential arguments, and Abel–Jacobi realization and splitting comparisons) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The underlying motives and cycles are not formalized in Lean.
 
 ## Rights
 
-- **Manuscript (`integral_mumford_tate_mixed_motives_v3.pdf`, LaTeX source, and figures):** Copyright © Dave Goel 2026. All rights reserved.
+- **Manuscript (`integral_mumford_tate_mixed_motives_v4.pdf`, LaTeX source, and figures):** Copyright © Dave Goel 2026. All rights reserved.
 - **Lean 4 formalization (`lean/`) and repository metadata/documentation:** Copyright © Dave Goel 2026. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), [`NOTICE`](NOTICE), and [`lean/LICENSE`](lean/LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
