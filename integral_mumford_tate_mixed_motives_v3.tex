@@ -1,0 +1,680 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,enumitem,graphicx,microtype}
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\interfootnotelinepenalty=10000
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={Integral Mumford--Tate Conjecture Proven for Mixed Motives},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{openquestion}[theorem]{Open Question}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Integral Mumford--Tate Conjecture for Mixed Motives]{Integral Mumford--Tate Conjecture\\ Proven for Mixed Motives}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14C30, 11F80; Secondary 14C15, 14C25}
+\keywords{integral Mumford--Tate conjecture, mixed motives, Galois representations, unipotent radical, Abel--Jacobi map, mixed Hodge structures}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25461764}{December 20, 2026, 19:55 UTC}\footnotemark[1]
+\end{center}
+\vspace{0.35\baselineskip}
+
+\begin{abstract}
+Beyond pure cohomology and $1$-motives, integral bounds and adelic openness for Galois images of mixed motives remained open. For every rational mixed Nori motive $M$ over a finitely generated field $K$ of characteristic zero, we prove the integral Mumford--Tate conjecture: over one finite extension $F/K$, the $\ell$-adic Galois images $\Gamma_\ell$ have uniformly bounded local indices $[G(\mathbf Z_\ell):\Gamma_\ell]$ in the Mumford--Tate group $G$. Fix $D\ge 0$. For all sufficiently large $\ell$, we show that the degree-$\le D$ residual equations modulo $\ell$ are reductions of the integral equations of $G$. We also prove that the adelic kernel $\Gamma\cap U(\mathbf A_f)$ is open in $U(\mathbf A_f)$ and contains $\prod_{\ell\notin S} U(\mathbf Z_\ell)$ outside a finite set $S$, reducing full adelic openness to the graded quotient $R$. For finite families of homologically trivial cycles $Z_i$ on smooth projective varieties $X_i$, over the field $L$ trivializing their pure twisted odd cohomologies, the joint adelic Abel--Jacobi image $c(G_L)$ of $G_L=\operatorname{Gal}(\bar K/L)$ is open in its smallest Hodge support $W$; for a common ambient variety and codimension, complex relations modulo torsion recover all finite-level relations coprime to a fixed modulus.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (all public timestamps in UTC; \href{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{December 20, 2026, 19:53 UTC --- Present paper (\texttt{v1}, GitHub):} Full PDF and \LaTeX{} source at \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v1}
+\item \textbf{December 20, 2026, 19:55 UTC --- Present paper (\texttt{v1}, Zenodo):} Registered \href{https://doi.org/10.5281/zenodo.25461764}{doi:10.5281/zenodo.25461764}
+\item \textbf{December 21, 2026, 00:59 UTC --- Revision (\texttt{v2}, GitHub / Zenodo / Hexagon):} Lean~4 formalization added, mathematics unchanged (see Footnote~2 for scope); \href{https://doi.org/10.5281/zenodo.25467243}{doi:10.5281/zenodo.25467243} and \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v2} and \url{https://hexagonmath.org/2612.05194} (01:06 UTC)
+\item \textbf{December 21, 2026, 17:49 UTC --- Present revision (\texttt{v3}, GitHub / Zenodo):} Exposition, figures, summary table, and Discussion added (Lean~4 files unchanged from \texttt{v2}); \href{https://doi.org/10.5281/zenodo.25500744}{doi:10.5281/zenodo.25500744} (latest version at \href{https://doi.org/10.5281/zenodo.25461763}{doi:10.5281/zenodo.25461763} ) and \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 13 of 26 checked statements are proved unconditionally (the Section~1 squared-cyclotomic non-openness example and twelve supporting algebraic, arithmetic, and topological theorems across Theorem~1.1, Proposition~2.1, Lemmas~3.2--3.3, and Theorem~4.1), and 13 (Theorem~1.1 jointly and parts~(1)--(3), Proposition~1.2, Proposition~2.1, Lemmas~2.2, 2.3, 3.1, 3.2, and~3.3, and Theorem~4.1 parts~(a) and~(b)) are proved from explicit cited external results and geometric realization inputs (Barez and Goel Zariski density, Long--Le Blanc affine presentation, local lattice stabilization, pure-seed comparison, common two-prime marking and cusp-frame estimates, wire-size laws, local integral residual lifting, projective cohomology index bound, twisted Lang cohomology, Hensel smooth lifting, local ultrametric exponential openness, Gajda--Petersen ambient independence, and exact-kernel Galois and Griffiths pushout realization inputs) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).}
+
+\section{Introduction}\label{sec:intro}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig1_mixed_mt_landscape.pdf}
+\caption{Chronology of integral and adelic Mumford--Tate control across prime levels and weight-lowering depths, where $i=0$ is the graded quotient $R=\operatorname{MT}(\operatorname{gr}^W V)$ and $i\ge 1$ is the unipotent radical $U=\ker(G\to R)$. Bold green marks results proved at each stage; pale green marks earlier stages; gray is open; red marks the $\mathbf Q(2)$ adelic obstruction. \textbf{(a)}~Mumford \cite{Mumford66}, Serre \cite{Serre72,Serre94}, and Deligne \cite{Deligne82} posed the open-image framework, leaving the general pure and mixed integral regimes open. \textbf{(b)}~Jossen \cite{Jossen} settled $1$-motives at large primes and Cadoret--Moonen \cite{CM} handled abelian varieties and K3 surfaces on $R$. \textbf{(c)}~Goel \cite{Pure} bounded local indices on all pure projective cohomology, while \cite{Dyadic,Barez} gave rational Zariski closures; the integral and adelic mixed-weight region ($i\ge 1$) remained open. \textbf{(d)}~In this paper, Theorems~\ref{thm:main} and~\ref{thm:cycles} settle the entire mixed-weight unipotent region across all primes and finite adeles, reducing full adelic openness to $R$.}
+\label{fig:landscape}
+\end{figure}
+
+Since Mumford \cite{Mumford66} defined the Hodge group of an abelian variety and Serre \cite{Serre72,Serre94} posed the open-image conjectures in the Seattle \emph{Motives} volume, we have sought to match complex Hodge symmetry with $\ell$-adic Galois monodromy at every prime $\ell$. Given a rational cohomology space $V$, its Mumford--Tate group $G=\operatorname{MT}(V)$ is the smallest algebraic group over $\mathbf Q$ whose tensor invariants are the rational Hodge classes. Deligne \cite{Deligne82} put this comparison in Tannakian form for pure motives, where $G$ is reductive. Once we pass to open or singular varieties, or to algebraic cycles $Z$ with zero Betti class, nontrivial weight extensions enlarge $G$ by a unipotent radical $U$ \cite{AndreAJ} that records the Abel--Jacobi classes \cite{JannsenAJ,Moonen17}.
+
+For mixed Nori motives, we have rational Zariski density of $\Gamma_\ell$ at $\ell=2$ from \cite{Dyadic} and at every prime $\ell$ from \cite{Barez}. On the integral side, Cadoret and Moonen \cite{CM} proved integral and adelic index criteria on $R$ for abelian varieties and K3 surfaces, while uniform integral indices $[R(\mathbf Z_\ell):\pi\Gamma_\ell]$ for pure projective cohomology appear in \cite{Pure}. For $1$-motives, Jossen \cite[Theorem~6.2]{Jossen} settled the integral unipotent comparison on $U$. Beyond $1$-motives, three integral problems on $G$ remained open: uniform local index bounds across all $\ell$, fixed-degree residual equations modulo large $\ell$, and adelic openness of $\Gamma\cap U(\mathbf A_f)$.
+
+In this paper, we settle all three questions for every rational mixed Nori motive $M$ over a finitely generated field $K\subset\mathbf C$. We write $V=H_B(M)$, $G=\operatorname{MT}(V)\subseteq\mathrm{GL}(V)$, and $R=\operatorname{MT}(\operatorname{gr}^W V)$. Here we take the Tannakian group in the faithful representation $V$ and project away any extra Tate coordinate. Since $\operatorname{gr}^W V$ lies in the tensor category that $V$ generates, we get a short exact sequence of connected algebraic groups over $\mathbf Q$,
+\begin{equation}\label{eq:mt-exact}
+  1 \longrightarrow U \longrightarrow G \xrightarrow{\;\pi\;} R \longrightarrow 1.
+\end{equation}
+Here $U=\ker\pi$ is the \emph{unipotent radical} of $G$. It acts trivially on every graded piece $\operatorname{gr}^W_j V$ and is unipotent, while polarizability of those graded pieces makes $R$ reductive. Both $G$ and $R$ are connected \cite[\S\S1--2]{AndreAJ}. The weight cocharacter $w:\mathbf G_m\to R$ is central in $R$ and acts as $a^j$ on weight $j$.
+
+Now we fix a full lattice $\Lambda\subset V$. At each prime $\ell$, we write $G(\mathbf Z_\ell)$ for the stabilizer of $\Lambda_\ell=\Lambda\otimes\mathbf Z_\ell$ in $G(\mathbf Q_\ell)$, we write $R(\mathbf Z_\ell)$ for the stabilizer of the induced lattice on $\operatorname{gr}^W V$ in $R(\mathbf Q_\ell)$, and we set
+\begin{equation}\label{eq:u-lattice}
+  U(\mathbf Z_\ell) = G(\mathbf Z_\ell) \cap U(\mathbf Q_\ell).
+\end{equation}
+Given a finite extension $F/K$ in $\bar K\subset\mathbf C$, we write $\Gamma$ for the simultaneous image of $\operatorname{Gal}(\bar K/F)$ on all $\ell$-adic realizations in Betti coordinates, and $\Gamma_\ell$ for its projection at $\ell$. We write $\mathbf A_f$ for the finite adeles of $\mathbf Q$.
+
+\begin{theorem}\label{thm:main}
+There is a finite extension $F/K$ such that the following hold.
+\begin{enumerate}
+\item $\Gamma\subseteq\prod_\ell G(\mathbf Z_\ell)$ and
+\[
+  \sup_\ell\,[G(\mathbf Z_\ell):\Gamma_\ell] < \infty.
+\]
+\item For each fixed integer $D\ge 0$ and all sufficiently large primes $\ell$, every polynomial over $\mathbf F_\ell$ of total degree at most $D$ in matrix and inverse matrix entries that vanishes on the reduction of $\Gamma_\ell$ is the reduction of an integral polynomial of degree at most $D$ vanishing on $G$, and conversely.
+\item $\Gamma\cap U(\mathbf A_f)$ is open in $U(\mathbf A_f)$, and in particular it contains $\prod_{\ell\notin S} U(\mathbf Z_\ell)$ embedded with identity at a finite set $S$ of primes. Moreover, $\Gamma$ is open in $\pi^{-1}(\pi\Gamma)$ inside $G(\mathbf A_f)$, and $\Gamma$ is open in $G(\mathbf A_f)$ if and only if $\pi\Gamma$ is open in $R(\mathbf A_f)$.
+\end{enumerate}
+The same conclusions persist after any further finite extension of $F$.
+\end{theorem}
+
+Even for a $1$-dimensional pure motive $M$, the last equivalence in Theorem~\ref{thm:main}(3) is sharp. Take $M=\mathbf Q(2)$, where $G=R=\mathbf G_m$ and $U=1$. Because the Galois action is the square of the cyclotomic character, we have
+\begin{equation}\label{eq:cyclotomic-sq}
+  \Gamma_\ell \;\subseteq\; (\mathbf Z_\ell^\times)^2 \;\subsetneq\; \mathbf Z_\ell^\times
+\end{equation}
+at every prime $\ell$. Since $\Gamma_\ell$ misses all nonsquare units at every odd prime (index $2$, and index $4$ at $\ell=2$), no finite extension $F/K$ makes $\Gamma$ open in $\mathbf A_f^\times$.
+
+In the mixed case, Theorem~\ref{thm:main}(3) gives us an open subgroup inside $U(\mathbf A_f)$ on which all graded realizations act trivially at once. We apply this in Section~\ref{sec:cycles} to prove Theorem~\ref{thm:cycles} for finite families of integral algebraic cycles $Z_i$ with zero Betti class on smooth projective varieties $X_i$. Over the infinite extension $L/K$ where $\operatorname{Gal}(\bar K/L)$ acts trivially on their torsion-free twisted odd cohomologies, we prove that the joint adelic Abel--Jacobi image $c(G_L)$ is open in its smallest Hodge support $W$. Whenever all cycles share a common ambient variety and codimension, we recover every finite-level relation modulo any $n$ coprime to a fixed modulus $b$ from the complex Griffiths relations modulo torsion. In Figure~\ref{fig:landscape} and Table~\ref{tab:comparison}, we place Theorems~\ref{thm:main} and~\ref{thm:cycles} on $G$ and $U$ beside earlier integral results.
+
+\begin{table}[t]
+\centering
+\caption{Prior integral and adelic Mumford--Tate results alongside Theorems~\ref{thm:main} and~\ref{thm:cycles}.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Reference & Motives covered & Prime / adelic scope & Key conclusion \\
+\midrule
+Jossen \cite{Jossen} & $1$-motives (weights $\{-2,-1,0\}$) & All $\ell$; $\ell\gg 1$ integral & Unipotent comparison and $N_\ell=U(\mathbf Z_\ell)$ for $\ell\gg 1$ \\
+\addlinespace[3pt]
+Cadoret--Moonen \cite{CM} & Abelian varieties, K3 surfaces & Local and adelic on pure $R$ & Uniform local index criteria; adelic index bounds \\
+\addlinespace[3pt]
+Goel \cite{Dyadic}, Barez \cite{Barez} & Mixed Nori motives & $\ell=2$ (\cite{Dyadic}); all $\ell$ (\cite{Barez}) & Rational Zariski closure $\overline{\Gamma_\ell}^{\mathrm{Zar}}=G_{\mathbf Q_\ell}$ \\
+\addlinespace[3pt]
+Goel \cite{Pure} & Pure projective cohomology & All $\ell$ (pure projective) & Uniformly bounded local indices $[R(\mathbf Z_\ell):\pi\Gamma_\ell]\le C$ \\
+\addlinespace[3pt]
+\textbf{This paper} (Thms.~\ref{thm:main}, \ref{thm:cycles}) & \textbf{All rational mixed Nori motives} & \textbf{All $\ell$, $\ell\gg_D 1$, and simultaneous $\mathbf A_f$} & \textbf{Bounded $[G(\mathbf Z_\ell):\Gamma_\ell]$, mod-$\ell$ equations $I_D(G)\bmod\ell$, open $\Gamma\cap U(\mathbf A_f)$, open joint Abel--Jacobi image} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Overview of the proof.}
+In Section~\ref{sec:residual}, we prove Proposition~\ref{prop:residual}, which lifts fixed-degree residual equations modulo large $\ell$ to integral equations of $G$. We do not split monomials in $P_D$ by weight, since that would erase the mixed extensions in $G$ that we want to test. Instead, we embed $P_D$ as a subquotient of smooth affine cohomology $Y=H^m(B,\mathbf Q)$ and test one linear functional $\lambda$ via a two-prime transfer from $\ell=2$ to all large $\ell$. We state this transfer on $Y$ in Lemmas~\ref{lem:affine-transport} and~\ref{lem:affine-kernel}, and we prove both in Appendix~\ref{app:affine-transport}.
+
+In Section~\ref{sec:kernel}, we apply \cite[Theorem~1.1(1)]{Pure} on $R$ to bound $[R(\mathbf Z_\ell):\pi\Gamma_\ell]$ uniformly in Lemma~\ref{lem:graded}. Once we have that bound, we lift a fixed power of the central weight character $w(a)$ to an element $z\in\Gamma_\ell$. Its commutators
+\[
+  C_z(g) = \log(zgz^{-1}g^{-1})
+\]
+already lie in $N_\ell=\Gamma_\ell\cap U(\mathbf Q_\ell)$ before we reduce modulo $\ell$. On weight-lowering depth $i\ge 1$, the differential $\operatorname{Ad}(z)-1$ acts as $a^{-i}-1\neq 0$. Once we invoke Proposition~\ref{prop:residual} in degree $D=2(n-1)$, Lemma~\ref{lem:logs} shows that the reductions of $\log(N_\ell)$ span $\mathfrak u_{\mathbf Z}\otimes\mathbf F_\ell$, and we use iterated commutators down the lower central series with $\ell^r$-congruence lifting to get $N_\ell=U(\mathbf Z_\ell)$ for all large $\ell$ in Lemma~\ref{lem:lift}.
+
+For all primes at once in Theorem~\ref{thm:main}(3), one application of Gajda--Petersen independence \cite[Theorem~1.1]{GP} on an equalized cohomology group $H^q(Y)(b)$ is enough. Fixed-prime cycle comparisons over $K$ appeared in \cite[Corollary~D]{Dyadic} and \cite[Corollary~8.1]{Barez}. In Section~\ref{sec:cycles}, we put a finite tuple of homologically trivial cycles $Z_i$ inside one mixed Nori motive $M$, and once we apply Theorem~\ref{thm:main}(3) on $U(\mathbf A_f)$, we obtain Theorem~\ref{thm:cycles}.
+
+First we record the rational Zariski-density and lattice-stabilization input for $\Gamma_\ell$ on $\Lambda_\ell$ that we use throughout the paper.
+
+\begin{proposition}[Rational input]\label{prop:rational}
+After a single finite extension $F/K$, every local Galois image $\Gamma_\ell$ preserves $\Lambda_\ell$ and has Zariski closure $G_{\mathbf Q_\ell}$. These properties persist over every further finite extension of $F$.
+\end{proposition}
+
+\begin{proof}
+To get Zariski density in $G_{\mathbf Q_\ell}$, we recall that Barez \cite[Theorems~A and~B, Corollary~5.2]{Barez} combines the affine monodromy identity of \cite[\S2]{Barez} with the dyadic theorem \cite[Theorem~A]{Dyadic}. For a smooth equidimensional affine $d$-fold over $\mathbf Q$ that may be disconnected, the affine input concerns ordinary degree-$d$ cohomology: in a Betti basis, we need the ideal of the arithmetic image at each prime $\ell$ to be the $\mathbf Q_\ell$-extension of one rational ideal in the matrix and inverse matrix entries.
+
+Here we invoke the assembled all-prime comparison theorem of \cite{Archive} on $H^d$ as in \cite[\S2.2]{Pure}, together with the geometric reading in \cite[\S2]{Barez}. For such an affine $d$-fold, we obtain from the singleton-cell comparison a lifted Betti basis that agrees with Artin comparison modulo every prime power $\ell^a$, and in this marking the arithmetic $\ell$-adic action matches the geometric pullbacks. Its monodromy statement tells us that at every prime $\ell$, a polynomial in the matrix and inverse matrix entries vanishes on these Galois matrices if and only if it belongs to the $\mathbf Q_\ell$-extension of a single rational ideal over $\mathbf Q$ modulo the inverse matrix identities. We thus get the exact affine monodromy input on $H^d$ that \cite[\S2]{Barez} requires.
+
+Now we apply \cite[Theorems~A and~B, Corollary~5.2]{Barez} to $M\oplus\mathbf Q(1)$ and pass to a finite extension that kills the finite component quotient of its Galois closure. Once we project onto $V$, the Zariski closure is preserved since the map of Tannakian groups is surjective and images of algebraic groups are closed. Since $G$ is connected, every finite-index subgroup remains Zariski dense in $G_{\mathbf Q_\ell}$, giving us
+\begin{equation}\label{eq:zar-closure}
+  \overline{\Gamma_\ell}^{\mathrm{Zar}} = G_{\mathbf Q_\ell}.
+\end{equation}
+
+Next we stabilize our lattice $\Lambda$. By \cite[Lemma~4.1]{AffineLL}, we write $M$ as a subquotient of a finite direct sum of Tate twists of smooth affine cohomologies, whose integral Betti lattices modulo torsion are Galois-stable at every prime $\ell$ by Artin comparison. Once we intersect with our two defining rational subspaces and pass to the quotient, we obtain a full lattice in $V$ that is stable at all primes and agrees locally with $\Lambda$ away from finitely many primes. At each remaining prime, the stabilizer of $\Lambda_\ell$ is open in $G(\mathbf Q_\ell)$, so we pass to one further finite extension and finish our proof.
+\end{proof}
+
+\section{Residual equations in mixed weights}\label{sec:residual}
+
+First we fix a $\mathbf Z$-basis of $\Lambda\subset V$. Given a commutative ring $B$ and an integer $D\ge 0$, we let $P_D(B)$ be the free $B$-module on all monomials of total degree at most $D$ in the entries of two independent $n\times n$ matrices $X$ and $Z$, where $n=\dim V$, and we evaluate $f\in P_D(B)$ on a matrix group element $g$ at $(g,g^{-1})$ to define
+\begin{equation}\label{eq:ideal-def}
+  I_D(G) = \ker\bigl(P_D(\mathbf Z) \longrightarrow \mathbf Q[G],\quad f \longmapsto (g \mapsto f(g,g^{-1}))\bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:residual}
+Let $F/K$ be as in Proposition~\ref{prop:rational}, so that the Zariski closure of $\Gamma_\ell$ over $F$ equals $G_{\mathbf Q_\ell}$ at every prime $\ell$. For each fixed integer $D\ge 0$ and all sufficiently large primes $\ell$, the space of equations in $P_D(\mathbf F_\ell)$ vanishing on the reduction of $\Gamma_\ell$ is the reduction of $I_D(G)$ modulo $\ell$.
+\end{proposition}
+
+\subsection{The affine two-prime transfer}\label{subsec:affine-transfer}
+
+Here we work with the full polynomial space $P_D$ at once rather than splitting monomials by weight, since passing to graded pieces would erase the mixed extensions that we need to test. Instead, we embed $P_D(\mathbf Q)$ as a subquotient of the ordinary cohomology $Y=H^m(B,\mathbf Q)$ of a smooth affine $m$-fold $B$ over a number field $L\subset\mathbf C$, with free Betti lattice $\Lambda_Y$ modulo torsion. From the weight spectral sequence of a smooth projective compactification with normal crossings boundary, we know that all weights of $Y$ lie in $[m,2m]$ and all Hodge indices lie in $[0,m]$, so we set
+\begin{equation}\label{eq:weight-caps}
+  w = 2m, \qquad h \ge 2m.
+\end{equation}
+Thus $w$ bounds all weights of $Y$ from above.
+
+Now we extend the two-prime subgroup comparison of \cite[Theorem~4.3]{Pure} from pure projective cohomology to $Y$, so that we transfer $2$-adic Zariski density on $Y$ into equations modulo large primes $\ell$. Inside a mixed-modulus thickening $(\Lambda_Y/N\Lambda_Y)^{\oplus 2}$ with $N=2^{a+b}\ell$, any finite subgroup carries a limiting normalized entropy (its \emph{size}) that runs from $0$ (\emph{cold}) up to its full log-cardinality (\emph{hot}). Once we compare two packets of complex embeddings, we see that if a $\rho_\ell$-stable subspace $\Delta_\ell\subseteq\Lambda_Y/\ell\Lambda_Y$ is killed by a linear form $\lambda$, then it vanishes on every $2$-adic Galois translate of $\lambda$. Below we state the comparison and the one-row test, and we prove both in Appendix~\ref{app:affine-transport}, where we recall the wire and marker terms from \cite[\S4.3]{Pure} and \cite[\S5.1]{Mono} and draw the contradiction in Figure~\ref{fig:wire}.
+
+\begin{lemma}\label{lem:affine-transport}
+The two simultaneous subgroup comparisons of \cite[Theorem~4.3]{Pure} hold on $Y=H^m(B,\mathbf Q)$ (with free lattice $\Lambda=\Lambda_Y$) using the column marker of weight $w$ and the row target of flag indices $h$ from \eqref{eq:weight-caps}. More precisely, there is a fixed finite extension of $L$ with the following property. Let $\ell\to\infty$ through primes, set $k=\lceil\ell^\nu\rceil$ for a fixed $\nu>0$, and choose integers $a,b$ with
+\begin{equation}\label{eq:two-prime-params}
+  \frac{a\log 2}{r} \longrightarrow B_-, \qquad
+  \frac{b\log 2}{r} \longrightarrow B_+, \qquad
+  N = 2^{a+b}\ell, \qquad r = \log k,
+\end{equation}
+where $B_-,B_+$ are sufficiently large independently of $\nu$. Prescribe two subgroups of $(\Lambda/N\Lambda)^{\oplus 2}$ in arithmetic coordinates over a finite data field, together with two packets of its complex embeddings extending the chosen embedding of the fixed extension. The data may vary with $k$, and each packet has cardinality divided by absolute degree at least $k^{-1/2+\epsilon}$ for a fixed $\epsilon>0$.
+
+Then we can select an embedding in each packet and matching flag states so that, for both subgroups, the limiting normalized sizes of the transported subgroup residues agree between the two packets along any fixed nonprincipal ultrafilter. At either embedding, every integral column into $\Lambda$ of norm $k^{o(1)}$ defines an arrow from the weight-$w$ marker with both flag indices zero, whose reading retains the binary digits above $w/2$ in units $\log 2/r$ and the entire upper factor of order $\ell$ up to vanishing normalized distance. Moreover, every integral row on $\Lambda$ of norm $k^{o(1)}$ defines an arrow to the weight-zero marker with both flag indices $h$, and this row target is cold on the subgroup of order $2^s$ per real coordinate whenever $\limsup s\log 2/r < 1$.
+\end{lemma}
+
+\begin{lemma}\label{lem:affine-kernel}
+For the smooth affine cohomology $Y$ and lattice $\Lambda=\Lambda_Y$ above, fix an integral row $\lambda$ on $\Lambda$. Suppose that, over every finite extension of $L$, the $\mathbf Q_2$-span of the translates $\lambda\rho_2(\gamma)$ equals $P\otimes\mathbf Q_2$ for one fixed rational subspace $P\subset Y^\vee$. Writing $\rho_\ell$ for the Galois action on $Y$ at $\ell$, we have that for all sufficiently large primes $\ell$, every $\rho_\ell$-stable subspace of $\Lambda/\ell\Lambda$ killed by $\lambda$ lies in the reduction of $\Lambda\cap P^\perp$.
+\end{lemma}
+
+Below we defer the proofs of Lemmas~\ref{lem:affine-transport} and~\ref{lem:affine-kernel} to Appendix~\ref{app:affine-transport} and turn straight to Proposition~\ref{prop:residual}.
+
+\subsection{Specialization and the subquotient}\label{subsec:subquotient}
+
+\begin{proof}[Proof of Proposition~\ref{prop:residual}]
+Here we let $G$ act on $P_D=P_D(\mathbf Z)$ by right translation,
+\begin{equation}\label{eq:right-trans}
+  (r(g)f)(X,Z) = f(Xg,g^{-1}Z).
+\end{equation}
+Once we set up this action, vanishing of a polynomial on $\Gamma_\ell\bmod\ell$ means that evaluation at $(1,1)$ kills a Galois-stable subspace, so we can reduce Proposition~\ref{prop:residual} directly to Lemma~\ref{lem:affine-kernel}. Before we evaluate, each row of $X$ is a copy of $V$ and each column of $Z$ is a copy of $V^\vee$. Thus $P_D(\mathbf Q)$, together with the constants, is the Betti realization of a mixed Nori motive over $F$ that we build out of direct sums, duals, and symmetric powers. Over $F$, we write $I_\ell\subseteq P_D(\mathbf F_\ell)$ for the space of equations that vanish on $\Gamma_\ell\bmod\ell$. Since right multiplication by elements of the reduced image permutes that group, $I_\ell$ is stable under $r(\Gamma_\ell\bmod\ell)$ and evaluation at $(1,1)$ vanishes on $I_\ell$.
+
+By \cite[Lemma~4.1]{AffineLL}, we put $P_D(\mathbf Q)$ as a subquotient of a finite direct sum $\bigoplus_i H^{m_i}(B_i)(j_i)$ of twisted top cohomologies of smooth affine $m_i$-folds. Next we equalize all degrees and twists to $(m,j)=(6q,4q)$ for a large integer $q$. For each $i$, we multiply $B_i$ by $2(j-j_i)-(m-m_i)$ copies of $\mathbf G_m$ and $(m-m_i)-(j-j_i)$ copies of $(\mathbf P^1\times\mathbf P^1)\setminus\operatorname{diag}$, since by K\"unneth \cite[Lemma~8.1]{Mono} those factors shift $(\text{degree},\text{twist})$ by $(1,1)$ and $(2,1)$ with nonnegative exponents once $q$ is large. We let $B$ be the disjoint union of these products and write $Y=H^m(B,\mathbf Q)$ with free lattice $\Lambda_Y$. Then we get a rational subspace $A\subseteq Y$ and a surjection $A(j)\to P_D(\mathbf Q)$ that is compatible with all realizations. Once we pick a Betti generator for the twist and clear one denominator, we get a map
+\begin{equation}\label{eq:psi-map}
+  \psi : A_{\mathbf Z} = A\cap\Lambda_Y \longrightarrow P_D
+\end{equation}
+whose cokernel is finite and whose domain $A_{\mathbf Z}\subseteq\Lambda_Y$ is saturated. We extend $v\mapsto\psi(v)(1,1)$ from $A_{\mathbf Z}$ to any $\mathbf Z$-linear form $\lambda:\Lambda_Y\to\mathbf Z$. That choice is harmless because we cut back to $A$ in \eqref{eq:C-inter-A} below.
+
+Now we pass to a finite extension $L/F$ that also satisfies Proposition~\ref{prop:rational} for $Y$. Given $\sigma\in\operatorname{Gal}(\bar K/L)$, we write $g_\ell(\sigma)$ for its matrix on $V$, $\rho_\ell(\sigma)$ for its matrix on $Y$, and $\chi_\ell$ for the $\ell$-adic cyclotomic character. On $A_{\mathbf Z}\otimes\mathbf Z_\ell$, the presentation gives
+\begin{equation}\label{eq:psi-equiv}
+  \psi\rho_\ell(\sigma) = \chi_\ell(\sigma)^{-j}\, r\bigl(g_\ell(\sigma)\bigr)\,\psi.
+\end{equation}
+This holds over $\mathbf Q_\ell$. Since both sides preserve the lattices and $A_{\mathbf Z}$ is saturated, it holds integrally too. We therefore get a subspace
+\[
+  \Delta_\ell = (\psi\bmod\ell)^{-1}(I_\ell) \;\subseteq\; A_{\mathbf Z}/\ell A_{\mathbf Z} \;\subseteq\; \Lambda_Y/\ell\Lambda_Y
+\]
+that is stable under $\rho_\ell(\operatorname{Gal}(\bar K/L))$ and killed by $\lambda\bmod\ell$, while $I_\ell$ still holds the equations of the full image over $F$.
+
+Over $L$, we let $H$ be the connected Mumford--Tate group of $Y$ and set
+\[
+  C = \ker\bigl(Y \longrightarrow \mathbf Q[H],\quad v \longmapsto (x \mapsto \lambda(xv))\bigr).
+\]
+By Proposition~\ref{prop:rational} and flatness, $C\otimes\mathbf Q_2$ is the common kernel of the dyadic translates of $\lambda$ over every finite extension of $L$, so Lemma~\ref{lem:affine-kernel} applies with $P=C^\perp$. Once we restrict those dyadic translates to $A$ via \eqref{eq:psi-equiv} at $\ell=2$, the rows evaluate at $(g_2(\sigma),g_2(\sigma)^{-1})$ up to a nonzero scalar. Since the matrices $g_2(\sigma)$ over $L$ remain Zariski dense in $G_{\mathbf Q_2}$, equality over $\mathbf Q_2$ gives us
+\begin{equation}\label{eq:C-inter-A}
+  C\cap A = \{v\in A : \psi(v)\in I_D(G)\otimes\mathbf Q\}.
+\end{equation}
+
+If $L$ is a number field, we apply Lemma~\ref{lem:affine-kernel} straight away. Otherwise, following \cite[\S4.1]{Barez}, we spread out $B$, a smooth projective compactification, and every stratum of its normal crossings boundary over a smooth open model of $L$ over its number field of constants. Along a path to a closed point, we integrate lifts of local vector fields that are tangent to every boundary stratum, so local topological triviality of the proper pair gives us one Betti marking that is compatible with comparison at every prime $\ell$ and matches the free integral lattices.
+
+At $\ell=2$, we pick a closed point via \cite[Lemma~4.1]{Barez} that preserves the full $2$-adic image. Since the generic Galois group surjects onto the arithmetic fundamental group of the normal base, at every prime $\ell$ the specialized image lies inside the generic image in this marking. Thus $\Delta_\ell$ remains stable under the specialized action, while the dyadic closure remains $H_{\mathbf Q_2}$ over every finite extension of the residue field. Once we apply Lemma~\ref{lem:affine-kernel} on this number-field fiber with the transported row $\lambda$, we get
+\[
+  \Delta_\ell \;\subseteq\; (C\cap\Lambda_Y)\bmod\ell
+\]
+for all sufficiently large primes $\ell$.
+
+In either case, we reduce the sum exact sequence for $A_{\mathbf Z}$ and $C\cap\Lambda_Y$ modulo $\ell$ and find that their intersection commutes with reduction outside the primes that divide $|\operatorname{tors}(\Lambda_Y/(A_{\mathbf Z}+(C\cap\Lambda_Y)))|$. Once we exclude the primes that divide $|\operatorname{coker}\psi|$ as well, every $f\in I_\ell$ lifts through $\psi\bmod\ell$ to $\Delta_\ell$ and onward to a vector $v\in C\cap A_{\mathbf Z}$. By \eqref{eq:C-inter-A}, $\psi(v)\in I_D(G)$ reduces to $f$ modulo $\ell$. Conversely, every polynomial in $I_D(G)$ vanishes on $\Gamma_\ell$ and on its reduction. All auxiliary choices above may depend on $D$, whereas $F$ and $\Gamma_\ell$ do not.
+\end{proof}
+
+\section{Recovering the kernel on the graded object}\label{sec:kernel}
+
+In this section, we fix a finite extension $F/K$ satisfying Proposition~\ref{prop:rational}, so that the projected image $\pi\Gamma_\ell$ preserves the induced graded lattice at every prime $\ell$. Index bounds below may depend on $F$.
+
+\subsection{The graded image}\label{subsec:graded}
+
+\begin{lemma}\label{lem:graded}
+The local indices $[R(\mathbf Z_\ell):\pi\Gamma_\ell]$ are uniformly bounded across all primes $\ell$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Lemma~7.1]{Dyadic}, each weight-graded piece of $M$ is a direct summand of a sum of Tate twists of cohomologies of smooth projective varieties, so we form our joint pure system out of their untwisted cohomologies and $H^2(\mathbf P^1)$, whose dual gives the Tate line. Since $\operatorname{gr}^W V$ arises from this pure system via tensor operations and direct summands, we get a surjective rational homomorphism $f:P\to R$ from its Mumford--Tate group $P$ that is compatible with our Betti markings. After we pass to a further finite extension, \cite[Theorem~1.1(1)]{Pure} tells us that the projective Galois image lies in $P(\mathbf Z_\ell)$ with uniformly bounded index across all $\ell$, and its image under $f$ sits inside $\pi\Gamma_\ell$ over our original field $F$.
+
+Now we handle the kernel $N=\ker f$, which may be disconnected. Away from finitely many primes, we take the smooth group-scheme models given by closures in our matrix lattices, over which $f$ extends to a smooth surjection whose kernel is the closure of $N$. Once we spread out our exact sequences from characteristic zero and shrink away the constructible bad loci missing the generic point, the identity component $N^0$ extends to a smooth subgroup with geometrically connected fibers and $N/N^0$ is finite \'etale of fixed order $b$.
+
+Over $k=\mathbf F_\ell$, we use the fibers of $f$ to inject the cosets of $f(P(k))$ in $R(k)$ into $H^1(k,N)$. To bound $|H^1(k,N)|\le b$, recall that a cocycle is determined by its Frobenius value in $N(\bar k)$. Whenever two values $x,y$ lie in the same geometric component, they are cohomologous since Lang's theorem on $N^0$ twisted by $x$ lets us solve
+\begin{equation}\label{eq:lang-twist}
+  h^{-1} x\,\mathrm{Frob}(h)\,x^{-1} = yx^{-1}
+\end{equation}
+for $h\in N^0(\bar k)$. By smooth Hensel lifting in the fiber over every integral point whose reduction lies in $f(P(k))$, we carry our bound to $[R(\mathbf Z_\ell):f(P(\mathbf Z_\ell))]$. That handles all good primes. At each excluded prime, the projective compact image is open in $P(\mathbf Q_\ell)$ and $f$ is a local submersion in characteristic zero, so its image is open of finite index in $R(\mathbf Z_\ell)$.
+\end{proof}
+
+\subsection{A test using a single lift of the weight action}\label{subsec:weight-lift}
+
+Now we recover the exact unipotent kernel $N_\ell=\Gamma_\ell\cap U(\mathbf Q_\ell)$ straight from our uniform index bound on $R$. Since a fixed power of the central weight cocharacter $w(a)$ always lies in $\pi\Gamma_\ell$, once we lift $w(a)$ to an element $z\in\Gamma_\ell$, taking commutators $zgz^{-1}g^{-1}$ kills the graded action \emph{before} we reduce modulo $\ell$, while on weight-lowering depth $i\ge 1$ the differential acts by $a^{-i}-1\neq 0$.
+
+We write $\mathfrak u=\operatorname{Lie} U$. In a basis that is adapted to the weight filtration, every element of $U$ is the identity plus a strictly weight-lowering matrix, so $\exp$ and $\log$ are inverse polynomial maps between $\mathfrak u$ and $U$. Indeed, for any $u\in U$, the curve $t\mapsto\exp(t\log u)$ lies in $U$ because it belongs to $U$ at every integer $t$. Thus $\log U$ is a closed subset of $\mathfrak u$ of full dimension and equals $\mathfrak u$. Writing $\mathfrak u_{\mathbf Z}=\mathfrak u\cap\operatorname{End}(\Lambda)$, we invert one integer to clear all denominators in both polynomials and their identities. Once we work over models on which $G$, the weight filtration, and $U=\ker\pi$ spread out cleanly, we get
+\begin{equation}\label{eq:u-exp}
+  U(\mathbf Z_\ell) = \exp(\mathfrak u_{\mathbf Z}\otimes\mathbf Z_\ell)
+\end{equation}
+at all good primes $\ell$.
+
+\begin{lemma}\label{lem:logs}
+For every prime $\ell$, set $N_\ell=\Gamma_\ell\cap U(\mathbf Q_\ell)$. Then the logarithms of $N_\ell$ span $\mathfrak u_{\mathbf Q_\ell}$ at every prime $\ell$, and for all sufficiently large primes $\ell$ their reductions span $\mathfrak u_{\mathbf Z}\otimes\mathbf F_\ell$.
+\end{lemma}
+
+\begin{proof}
+If $\mathfrak u=0$, there is nothing to prove. Assume $\mathfrak u\neq 0$. By Lemma~\ref{lem:graded}, we pick an integer $e\ge 1$ equal to the factorial of a uniform upper bound for $[R(\mathbf Z_\ell):\pi\Gamma_\ell]$, so from the permutation action on cosets we see that every $e$th power in $R(\mathbf Z_\ell)$ lies in $\pi\Gamma_\ell$. We set $a=2^e$ when $\ell\neq 2$ and $a=3^e$ when $\ell=2$. Since $a$ is an $\ell$-adic unit, $w(a)$ preserves the graded lattice and lies in $\pi\Gamma_\ell$.
+
+Next we pick any lift $z\in\Gamma_\ell$ of $w(a)$ and look at the map
+\begin{equation}\label{eq:comm-map}
+  C_z(g) = \log(zgz^{-1}g^{-1}), \qquad g\in G.
+\end{equation}
+Since $\pi z=w(a)$ is central in $R$, the commutator $zgz^{-1}g^{-1}$ lies in $U$, and for every $g\in\Gamma_\ell$ it already lies in $N_\ell$ before we reduce modulo $\ell$. When we differentiate $C_z$ at $1$ on $X\in\mathfrak u$, we get $(\operatorname{Ad} z - 1)X$. Once we filter $\operatorname{End}(V)$ by how much an endomorphism lowers weight, we check that conjugation by $z$ acts on weight-lowering depth $i\ge 1$ as multiplication by $a^{-i}$, no matter which lift $z$ we chose. Since $a^{-i}-1\neq 0$ for every $i\ge 1$, the differential $\operatorname{Ad} z - 1$ is invertible on $\mathfrak u$. If any $\mathbf Q_\ell$-linear form on $\mathfrak u_{\mathbf Q_\ell}$ vanishes on $\log(N_\ell)$, then it vanishes on $C_z(\Gamma_\ell)$, and Proposition~\ref{prop:rational} forces it to vanish on $C_z(G_{\mathbf Q_\ell})$. Differentiating at $1$ makes that linear form zero, which gives the first claim.
+
+For the residual claim, we discard $2$, the bad model primes, and all prime divisors of $(2^e)^i-1$ for the finitely many positive weight drops $i$ that show up in $\mathfrak u$. At all remaining primes $\ell$, the same filtration check shows that $\operatorname{Ad} z - 1$ remains invertible modulo $\ell$. Putting $n=\dim V$ and truncating $\log(1+X)$ at degree $n-1$, we see that each coordinate of $C_z(g)$ has total degree at most
+\[
+  D = 2(n-1)
+\]
+in the matrix and inverse matrix entries of $g$, with $\ell$-integral coefficients.
+
+Now suppose an $\mathbf F_\ell$-linear form on $\mathfrak u_{\mathbf Z}\otimes\mathbf F_\ell$ vanishes on the reductions of $\log(N_\ell)$. Since $\mathfrak u_{\mathbf Z}$ is saturated, we extend it to a linear form on ambient matrices whose composition with $C_z$ vanishes on $\Gamma_\ell\bmod\ell$. Once we apply Proposition~\ref{prop:residual} in the single degree $D=2(n-1)$, we lift this polynomial to an integral equation in $I_{2(n-1)}(G)$ that vanishes on the flat schematic closure of $G$ over $\mathbf F_\ell$. Differentiating at $1$ again makes the linear form vanish. Both $z$ and the linear form are free to vary with $\ell$.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+The unipotent kernel $N_\ell$ is open in $U(\mathbf Q_\ell)$ at every prime $\ell$, and $N_\ell = U(\mathbf Z_\ell)$ for all sufficiently large primes $\ell$.
+\end{lemma}
+
+\begin{proof}
+If $\mathfrak u=0$, both claims are immediate. Assume $\mathfrak u\neq 0$. At any prime $\ell$, we pick elements $X_1,\dots,X_m\in\log(N_\ell)$ from Lemma~\ref{lem:logs} that form a $\mathbf Q_\ell$-basis of $\mathfrak u_{\mathbf Q_\ell}$. Since $N_\ell$ is closed and contains all integral powers of $\exp(X_j)$, the continuous map
+\begin{equation}\label{eq:exp-prod}
+  (t_1,\dots,t_m) \longmapsto \exp(t_1X_1)\cdots\exp(t_mX_m)
+\end{equation}
+sends $\mathbf Z_\ell^m$ into $N_\ell$. Its differential at the origin is an isomorphism. Hence $N_\ell$ contains an open neighborhood of $1$ and is open in $U(\mathbf Q_\ell)$.
+
+Once $\ell$ is sufficiently large, we pick $X_1,\dots,X_m\in\log(N_\ell)$ from Lemma~\ref{lem:logs} whose reductions $\bar X_j$ form a basis of $\mathfrak l=\mathfrak u_{\mathbf Z}\otimes\mathbf F_\ell$. By \eqref{eq:u-exp}, we have $U(\mathbf F_\ell)=\exp(\mathfrak l)$ under the finite Baker--Campbell--Hausdorff law, whose only denominators come from products of fewer than $n$ strictly weight-lowering matrices. Since a single product of exponentials in an arbitrary basis need not hit every point directly, we check surjectivity onto $U(\mathbf F_\ell)$ down the lower central series
+\begin{equation}\label{eq:lcs}
+  \mathfrak l_1 = \mathfrak l, \qquad \mathfrak l_{i+1} = [\mathfrak l,\mathfrak l_i].
+\end{equation}
+Modulo $\exp(\mathfrak l_{i+1})$, the subgroup $\exp(\mathfrak l_i)$ is additive in logarithmic coordinates. Length-$i$ iterated group commutators in $\exp(\bar X_j)$ give us the corresponding iterated Lie brackets modulo $\mathfrak l_{i+1}$, since the leading term of the logarithm of a commutator is the Lie bracket while all higher terms have strictly greater bracket length. Because those brackets span $\mathfrak l_i/\mathfrak l_{i+1}$ (with $i=1$ from $\bar X_j$) and integer powers give all scalars in $\mathbf F_\ell$, we make successive corrections down this terminating series and see that $N_\ell$ maps onto $U(\mathbf F_\ell)$.
+
+To lift from $\mathbf F_\ell$ to $U(\mathbf Z_\ell)$, we fix $r\ge 1$ and look at the congruence subgroup of $U(\mathbf Z_\ell)$ that is trivial modulo $\ell^r$. Its logarithm is $\ell^r(\mathfrak u_{\mathbf Z}\otimes\mathbf Z_\ell)$, and modulo the level-$(r+1)$ subgroup its group law is addition. Since the elements $\exp(X_j)^{\ell^r}\in N_\ell$ generate this quotient, we start from our residual lift and correct one congruence level at a time, which builds a sequence in the closed subgroup $N_\ell$ converging to any chosen point of $U(\mathbf Z_\ell)$. Thus $N_\ell=U(\mathbf Z_\ell)$.
+\end{proof}
+
+\subsection{Passing to the simultaneous kernel}\label{subsec:adelic-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At each prime $\ell$, we split the local index as
+\begin{equation}\label{eq:index-split}
+  [G(\mathbf Z_\ell):\Gamma_\ell] = [\pi(G(\mathbf Z_\ell)):\pi\Gamma_\ell]\cdot[U(\mathbf Z_\ell):N_\ell].
+\end{equation}
+Since $\pi(G(\mathbf Z_\ell))\subseteq R(\mathbf Z_\ell)$, Lemma~\ref{lem:graded} bounds the first factor uniformly and Lemma~\ref{lem:lift} bounds the second, which is $1$ for all large $\ell$. Hence part~(1) holds. Part~(2) is Proposition~\ref{prop:residual}.
+
+For part~(3), one application of Gajda--Petersen independence is enough. By \cite[Lemma~4.1]{AffineLL}, we write $M$ as a subquotient of a finite direct sum $\bigoplus_i H^{d_i}(Y_i)(b_i)$ of twisted cohomologies of smooth affine varieties $Y_i$. We pick an integer $b$ large enough that $c_i=b-b_i\ge 0$ for every $i$ and the intervals $[d_i+c_i, d_i+2c_i]$ share a positive integer $q$, which exists because as $b$ grows the left endpoints move with slope $1$ while the right endpoints move with slope $2$. Setting $s_i=q-d_i-c_i$, we multiply $Y_i$ by $s_i$ copies of $\mathbf P^1$ and $c_i-s_i$ copies of $\mathbf G_m$. By K\"unneth, those added factors put $\mathbf Q(-c_i)$ in top cohomology in degree $q$. Once we take $Y$ to be the disjoint union of these products, our direct sum is a summand of $H^q(Y)(b)$ compatibly across all \'etale realizations.
+
+Now we apply Gajda--Petersen \cite[Theorem~1.1]{GP} over $F$ to $Y$ with twist $b$, which gives us a finite extension $F'/F$ over which the adelic Galois image on $H^q(Y)(b)$ is the full product of its local images. Passing to the subquotient $M$ preserves that product decomposition. Writing $\Gamma'$ for the adelic image over $F'$, we have
+\begin{equation}\label{eq:adelic-prod}
+  \Gamma'\cap U(\mathbf A_f) = \prod_\ell \bigl(\Gamma'_\ell \cap U(\mathbf Q_\ell)\bigr).
+\end{equation}
+Since connected rational Zariski density carries over to $F'$, we apply Section~\ref{sec:residual} and Lemmas~\ref{lem:graded}--\ref{lem:lift} over $F'$ and read off from Lemma~\ref{lem:lift} that $N'_\ell=U(\mathbf Z_\ell)$ for all $\ell\notin S$ outside a finite set $S$. Unlike $R(\mathbf A_f)$, where uniformly bounded local indices at least $2$ can still multiply to infinite adelic index as on $\mathbf Q(2)$, the product \eqref{eq:adelic-prod} is open in $U(\mathbf A_f)$ and contains $\prod_{\ell\notin S} U(\mathbf Z_\ell)$. Since $\Gamma'\subseteq\Gamma$, the kernel $\Gamma\cap U(\mathbf A_f)$ inherits both properties.
+
+To prove that $\Gamma$ is relatively open in $\pi^{-1}(\pi\Gamma)$, we pick an open neighborhood $O\subseteq G(\mathbf A_f)$ of $1$ such that $OO^{-1}\cap U(\mathbf A_f)\subseteq\Gamma$. Because $\pi:\Gamma\to\pi\Gamma$ is a continuous surjection from a compact group to a Hausdorff group, it is an open quotient map and $\pi(O\cap\Gamma)$ is relatively open in $\pi\Gamma$. If we pick any $g\in O$ whose image lies in $\pi(O\cap\Gamma)$, we choose $h\in O\cap\Gamma$ with $\pi(h)=\pi(g)$ and get $gh^{-1}\in OO^{-1}\cap U(\mathbf A_f)\subseteq\Gamma$. Thus $g\in\Gamma$, so we obtain
+\[
+  O \cap \pi^{-1}\bigl(\pi(O\cap\Gamma)\bigr) \;\subseteq\; \Gamma,
+\]
+and relative openness follows.
+
+For the last equivalence, we take a rational Levi decomposition to match $\pi:G(\mathbf A_f)\to R(\mathbf A_f)$ with the open projection $U(\mathbf A_f)\rtimes R(\mathbf A_f)\to R(\mathbf A_f)$. Hence $\Gamma$ is open in $G(\mathbf A_f)$ if and only if $\pi\Gamma$ is open in $R(\mathbf A_f)$. Every step goes through unchanged over any further finite extension of $F$.
+\end{proof}
+
+\section{Abel--Jacobi images over the field of the pure representations}\label{sec:cycles}
+
+We now apply simultaneous unipotent openness to homologically trivial algebraic cycles $Z_i$. Even after we pass to the infinite Galois extension $L/K$ where all graded realizations act trivially, we show that the complex Griffiths Abel--Jacobi images completely govern the simultaneous $\ell$-adic Abel--Jacobi classes modulo every integer coprime to a fixed modulus.
+
+For $1\le i\le s$, we fix a smooth projective variety $X_i/K$ and an integral algebraic cycle $Z_i$ over $K$ of codimension $r_i\ge 1$ whose integral Betti class vanishes in $H^{2r_i}(X_i(\mathbf C),\mathbf Z(r_i))$, and we set
+\begin{equation}\label{eq:T-def}
+  T_i = H^{2r_i-1}\bigl(X_i(\mathbf C),\mathbf Z(r_i)\bigr)/\mathrm{tors}, \qquad
+  T = \bigoplus_{i=1}^s T_i, \qquad
+  H = T\otimes\mathbf Q,
+\end{equation}
+so $H$ is a pure Hodge structure of weight $-1$. We push the continuous \'etale Abel--Jacobi class out to the torsion-free module $T_i\otimes\mathbf Z_\ell$ under Betti--\'etale comparison. Writing $G_K=\operatorname{Gal}(\bar K/K)$, we let $L$ be the fixed field of
+\begin{equation}\label{eq:GL-def}
+  G_L = \ker\Bigl(G_K \longrightarrow \operatorname{Aut}(T\otimes\widehat{\mathbf Z})\Bigr).
+\end{equation}
+Once we pass to $G_L$, the Abel--Jacobi $1$-cocycles turn into homomorphisms that do not depend on cocycle choices, and we write $c:G_L\to T\otimes\widehat{\mathbf Z}$ for their product across all $i$ and $\ell$.
+
+Over $\mathbf C$, the tuple of Griffiths Abel--Jacobi images sits in the intermediate Jacobian $H_{\mathbf C}/(F^0 H_{\mathbf C}+T)$. Once we replace $T$ by $H$, we get the rational extension class $\xi\in\operatorname{Ext}^1_{\mathrm{MHS}_{\mathbf Q}}(\mathbf Q(0),H)$. We call a rational Hodge substructure $B\subset H$ a \emph{support} of $\xi$ if the pushout of $\xi$ to $H/B$ splits.
+
+\begin{theorem}\label{thm:cycles}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item There is a unique smallest support $W\subseteq H$ of $\xi$. Setting $T_W=T\cap W$, there exists an integer $m\ge 1$ such that
+\begin{equation}\label{eq:cycle-lattice}
+  m\,(T_W\otimes\widehat{\mathbf Z}) \;\subseteq\; c(G_L) \;\subseteq\; T_W\otimes\widehat{\mathbf Z}.
+\end{equation}
+In particular, $c(G_L)$ is open in $W(\mathbf A_f)$.
+\item Suppose moreover that all pairs $(X_i,r_i)$ equal a common pair $(X,r)$ with lattice $T_0$, and let $D\subset\mathbf Z^s$ be the subgroup of integer combinations whose Griffiths Abel--Jacobi image is torsion. Then there is an integer $b\ge 1$ such that, for every integer $n\ge 1$ coprime to $b$, the kernel of
+\begin{equation}\label{eq:mod-n-map}
+  (\mathbf Z/n)^s \longrightarrow H^1(G_L, T_0/nT_0), \qquad
+  (a_i) \longmapsto \sum_{i=1}^s a_i\,(c_i\bmod n)
+\end{equation}
+equals the reduction of $D$ modulo $n$, where $c_i$ denotes the $i$th coordinate of $c$. In particular, linear independence of the Griffiths classes modulo torsion over $\mathbf Z$ implies linear independence modulo $n$ for every $n$ coprime to $b$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{One extension for all cycles.}
+We temporarily omit $i$ and set $Y=|Z|$ and $X^\circ=X\setminus Y$. Using integral coefficients twisted by $r$, we write
+\[
+  N = \ker\bigl(H_Y^{2r}(X) \longrightarrow H^{2r}(X)\bigr)
+\]
+in Betti cohomology and in \'etale cohomology, so localization gives us the exact sequence
+\[
+  0 \longrightarrow H^{2r-1}(X) \longrightarrow H^{2r-1}(X^\circ) \xrightarrow{\;\partial\;} N \longrightarrow 0.
+\]
+From stratification, localization, and the Thom isomorphism on smooth strata, we know that a closed subset of codimension at least $d$ in a smooth variety carries no cohomology with supports below degree $2d$. Since the singular locus of the reduced support has codimension at least $r+1$ in $X$, we remove it from both $X$ and $Y$ without changing $H_Y^{2r}(X)$. Purity identifies $H_Y^{2r}(X)$ with the free abelian group on the geometric codimension-$r$ components of $Y$, which is pure of Hodge type $(0,0)$ after twisting, while Galois permutes those generators in \'etale cohomology. Since comparison with supports and compatibility of cycle classes \cite[Cycle, 2.2.6--2.2.10]{CycleAJ} align these identifications and the finite-coefficient groups satisfy Mittag--Leffler, we compare modulo $\ell^a$ first and pass to the inverse limit.
+
+By hypothesis, the multiplicity vector $[Z]_Y$ lies in $N$ and is fixed by Galois. We pull back along $1\mapsto[Z]_Y$ and push out by the torsion-free quotient on the left. Once we restore $i$ and take the fiber product over $\mathbf Z(0)$, we obtain a free integral extension
+\begin{equation}\label{eq:cycle-extension}
+  0 \longrightarrow T \longrightarrow E \longrightarrow \mathbf Z(0) \longrightarrow 0.
+\end{equation}
+In the Hodge realization, we read off the Griffiths tuple in the intermediate Jacobian as the difference between a lift of $1$ in $F^0 E_{\mathbf C}$ and an integral lift in $E$, matching the sign convention of \cite[(9.1.1)--(9.1.2), Lemma~9.2]{JannsenAJ}. In the \'etale realization, we get the continuous \'etale Abel--Jacobi tuple as the connecting class of $1$ \cite[Lemmas~9.4--9.5 and \S9.6]{JannsenAJ} (see also \cite[Propositions~7 and~9]{CharlesAJ}, where we take the support term to be $N$). Since pullback and the torsion-free quotient commute with flat base change to $\mathbf Z_\ell$, Betti--\'etale comparison identifies the \'etale extension with $E\otimes\mathbf Z_\ell$.
+
+\emph{The translation space.}
+Next we take the mixed Nori motive $M$ whose Betti realization is
+\[
+  V = \mathbf Q(0) \oplus \bigoplus_{i=1}^s H^{2r_i-1}\bigl(X_i^\circ(\mathbf C),\mathbf Q(r_i)\bigr).
+\]
+Inside $V$, we cut out the subspace $E_{\mathbf Q}$ by the linear equations $\partial_i v_i = a[Z_i]_{Y_i}$ on tuples $(a,(v_i))$. This subspace is a sub-mixed Hodge structure, and at every prime $\ell$ the same equations cut out the Galois-stable realization. We can therefore apply Theorem~\ref{thm:main} directly to $M$, without needing a motivic projector onto $E_{\mathbf Q}$.
+
+We let $G=\operatorname{MT}(V)$ and let $U$ be its unipotent radical. From \cite[Lemma~2]{AndreAJ}, $U$ acts trivially on $\operatorname{gr}^W V$, so it acts trivially on both $H$ and the quotient $\mathbf Q(0)$ of \eqref{eq:cycle-extension}. Once we pick any $e\in E$ mapping to $1\in\mathbf Z(0)$, we define
+\begin{equation}\label{eq:tau-def}
+  \tau : U \longrightarrow H, \qquad u \longmapsto ue - e,
+\end{equation}
+which is a group homomorphism independent of $e$. Since $\tau(gug^{-1})=g\tau(u)$, its image $W=\tau(U)$ is a rational subspace of $H$ that is stable under $G$, hence a Hodge substructure of $H$. When we pass to $E_{\mathbf Q}/W$, the action of $G$ factors through the reductive group $G/U$, so the pushout extension to $H/W$ splits rationally. Conversely, if the extension splits rationally over $H/B$, we get a $G$-fixed lift of $1$ modulo $B$, whence $W\subseteq B$. Thus $W$ is the unique smallest support of $\xi$, as in \cite[Corollary~3.4.1 in the authors' version]{EMAJ}.
+
+\emph{The field $L$ and the integral image.}
+For $\sigma\in G_L$, we have $c(\sigma)=\sigma e-e$ in $T\otimes\widehat{\mathbf Z}$. Let $F/K$ be the finite extension that Theorem~\ref{thm:main} gives us for $M$. Whenever $\sigma\in G_L\cap G_F$, its matrix at each $\ell$ lies in $G(\mathbf Q_\ell)$ and acts trivially on $H_{\mathbf Q_\ell}$, so the splitting of $E_{\mathbf Q}/W$ forces $\sigma e-e\in W_{\mathbf Q_\ell}$ (even if $\sigma$ acts nontrivially on other graded pieces of $V$). Given any $\sigma\in G_L$, we pick $d\ge 1$ with $\sigma^d\in G_L\cap G_F$. Since $c$ is additive on $G_L$, we still get $c(\sigma)\in W_{\mathbf Q_\ell}$ at every $\ell$. Once we intersect with $T\otimes\widehat{\mathbf Z}$, saturation of $T_W=T\cap W$ in $T$ gives us the right-hand inclusion of \eqref{eq:cycle-lattice}.
+
+For the reverse inclusion, we let $\Gamma$ be the adelic image of $G_F$ on $M$. Since every element of $\Gamma\cap U(\mathbf A_f)$ comes from an element of $G_F$ that fixes $T\otimes\widehat{\mathbf Z}$ and thus lies in $G_L$, we have
+\[
+  \tau\bigl(\Gamma\cap U(\mathbf A_f)\bigr) \;\subseteq\; c(G_L).
+\]
+Localization places the weights of $V$ in $\{-1,0\}$ while $U$ fixes any adjoined Tate line, so $U$ is a vector group inside $\operatorname{Hom}(\operatorname{gr}^W_0 V,\operatorname{gr}^W_{-1} V)$. We therefore pick a rational linear section of the surjective map $\tau:U\to W$ that is continuous on finite adeles. Since Theorem~\ref{thm:main}(3) makes $\Gamma\cap U(\mathbf A_f)$ open in $U(\mathbf A_f)$, we see that $\tau(\Gamma\cap U(\mathbf A_f))$ is open in $W(\mathbf A_f)$. Thus $c(G_L)$ is open in $W(\mathbf A_f)$, and we obtain one integer $m\ge 1$ for the left-hand inclusion of \eqref{eq:cycle-lattice}, which finishes part~(a).
+
+\emph{All relations at finite level.}
+In the common-target case of part~(b), we define the $\mathbf Z$-linear map
+\[
+  P : \mathbf Z^s \longrightarrow \operatorname{Hom}_{\mathbf Z}(T_W,T_0), \qquad
+  a \longmapsto \left.\sum_{i=1}^s a_i\operatorname{pr}_i\right|_{T_W}.
+\]
+We claim that $\ker P = D$. Once we push \eqref{eq:cycle-extension} out along $\sum_i a_i\operatorname{pr}_i$, we get the extension class of that linear combination of cycles, which by our translation criterion splits rationally if and only if $\sum_i a_i\operatorname{pr}_i$ vanishes on $W$. That rational splitting means that the integral Griffiths image is torsion, since tensoring the lattice with $\mathbf Q$ kills exactly the torsion in the intermediate Jacobian.
+
+Now we let $b$ be $m$ times the product of the nonzero Smith invariant factors of $P$. For any integer $n\ge 1$ coprime to $b$, we combine \eqref{eq:cycle-lattice} with saturation of $T_W\subset T$ to see that $c(G_L)$ has image $T_W/nT_W$ in $T/nT$. Since $G_L$ acts trivially on $T_0/nT_0$, all $1$-coboundaries vanish, and a tuple $(a_i)\in(\mathbf Z/n)^s$ lies in the kernel of \eqref{eq:mod-n-map} if and only if $(a_i)\in\ker(P\bmod n)$. From Smith normal form, we conclude that $\ker(P\bmod n)$ is the reduction of $\ker P = D$ modulo $n$ whenever $(n,b)=1$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+In Theorems~\ref{thm:main} and~\ref{thm:cycles}, we separate the unipotent radical $U$ from the reductive graded quotient $R$ in the integral Mumford--Tate problem for every rational mixed Nori motive $M$. Once we pass to one finite extension $F/K$, mixed extensions create no residual obstruction at all sufficiently large primes $\ell$, and we obtain an open simultaneous adelic image inside $U(\mathbf A_f)$. Any remaining failure of full adelic openness in $G(\mathbf A_f)$ lives inside $R(\mathbf A_f)$, as on $\mathbf Q(2)$.
+
+Several natural problems on $M$ and $G$ remain open. Neither our two-prime wire comparison on $H^m(B,\mathbf Q)$ in Appendix~\ref{app:affine-transport} nor the Gajda--Petersen theorem \cite{GP} on $H^q(Y)(b)$ in Section~\ref{sec:kernel} is effective. Once we know that $S$, our uniform local index bound, the residual threshold $\ell_0(D)$, and the Abel--Jacobi index $m$ exist, we still obtain no explicit formulas in terms of the geometry of $M$. Our proof also fixes a single motive $M/K$, and we do not track how $F/K$ or $[G(\mathbf Z_\ell):\Gamma_\ell]$ varies across an algebraic family $\mathcal M\to S_0$. Although Theorem~\ref{thm:main}(3) reduces full adelic openness in $G(\mathbf A_f)$ to openness of $\pi\Gamma$ in $R(\mathbf A_f)$, we still lack a general criterion for pure reductive motives $M_0$ that is broad enough to extend Serre's theorem \cite{Serre72} and the abelian and K3 criteria of Cadoret and Moonen \cite{CM}.
+
+\begin{openquestion}[Effective thresholds and index bounds]\label{oq:effective}
+Given a rational mixed Nori motive $M/K$ realized from explicit smooth varieties of bounded degree and height, can we obtain effective upper bounds on the uniform local index $\sup_\ell[G(\mathbf Z_\ell):\Gamma_\ell]$, the finite set $S$ outside which $N_\ell=U(\mathbf Z_\ell)$, the residual threshold $\ell_0(D)$ in Theorem~\ref{thm:main}(2), and the Abel--Jacobi index $m$ in Theorem~\ref{thm:cycles}(a)?
+\end{openquestion}
+
+\begin{conjecture}[Uniformity in families of mixed motives]\label{conj:uniform}
+Let $\mathcal M\to S_0$ be a smooth family of mixed Nori motives over a variety $S_0$ defined over a finitely generated field $K\subset\mathbf C$. For all points $s\in S_0(K)$ whose fiber $\mathcal M_s$ has generic Mumford--Tate group $G$, after a finite extension of $K$ of degree bounded solely in terms of $\mathcal M\to S_0$ and $K$, the local unipotent kernels $N_{\ell,s}=\Gamma_{\ell,s}\cap U(\mathbf Q_\ell)$ equal $U(\mathbf Z_\ell)$ outside a finite set of primes depending only on $\mathcal M\to S_0$ and $K$, and the local indices $[G(\mathbf Z_\ell):\Gamma_{\ell,s}]$ remain uniformly bounded over all such fibers $s$.
+\end{conjecture}
+
+Such a result for $\mathcal M\to S_0$ would extend the uniformity program of \cite{Moonen17,CM} from abelian varieties and pure variations of Hodge structure to arbitrary mixed families. It would also give us uniform torsion and division bounds on normal functions and Abel--Jacobi images $c(G_L)$ in families of homologically trivial cycles $Z_i$.
+
+\begin{openquestion}[Adelic openness on the reductive quotient]\label{oq:reductive}
+Which rational pure motives $M_0/K$ have the property that, after some finite extension $F/K$, the simultaneous Galois image $\pi\Gamma$ is open in $R(\mathbf A_f)$? By Theorem~\ref{thm:main}(3), a complete characterization for pure motives characterizes full adelic openness in $G(\mathbf A_f)$ for every mixed motive with graded object $M_0$.
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\appendix
+
+\section{Proofs of \texorpdfstring{Lemmas~\ref{lem:affine-transport} and~\ref{lem:affine-kernel}}{Lemmas 2.2 and 2.3}}\label{app:affine-transport}
+
+In this appendix, we give the full proofs of Lemmas~\ref{lem:affine-transport} and~\ref{lem:affine-kernel}. We first recall the wire and marker language from \cite[\S4.3]{Pure} and \cite[\S5.1]{Mono}. A \emph{wire} is a finite abelian group equipped with its character group as labels, taken in two copies for a complex coordinate, and a subgroup residue on wires uses the quotient of labels by the annihilator. For fixed lower and upper caps and scale $r=\log k$, the \emph{normalized size} is the limiting longitudinal coordinate above the lower cap divided by both the cap difference and $r$. The two endpoints are called \emph{cold} and \emph{hot}. They have sizes $0$ and $\lim\log|\text{wire group}|/r$, and normalized size is additive when we pass to a subgroup and its quotient. An \emph{arrow} is a map that respects the state order as in \cite[\S5.1]{Mono}. It restricts on the source and factors through any quotient that kills its kernel. A \emph{marker} is the one-coordinate flag state of \cite[Theorem~5.2]{Mono}.
+
+\subsection{Proof of \texorpdfstring{Lemma~\ref{lem:affine-transport}}{Lemma 2.2}}\label{subsec:app-lem22}
+
+We check that every input to the two-prime subgroup comparison of \cite[Theorem~4.3]{Pure} carries over from smooth projective cohomology to $Y=H^m(B,\mathbf Q)$ with free lattice $\Lambda$. Here the pure variation giving the energy bound lives on a punctured line before we take any residue, while the mixed object $Y$ sits at the puncture.
+
+\paragraph{A fixed geometric presentation.}
+Using \cite[Lemma~8.1 and Proposition~8.2]{Mono}, we realize $Y$ as a subquotient
+\begin{equation}\label{eq:seed-chain}
+  Y \;\cong\; T_1 / T_0
+\end{equation}
+of the limiting mixed Hodge structure of an integral polarized variation of weight zero on a hyperbolic punctured line, the one-variable seed of \cite[\S5.2d]{Mono}. At an auxiliary smooth point, its integral Hodge generators and their duals span under monodromy. At the chosen puncture, the monodromy is unipotent, preserves the rational chain $T_0\subset T_1$ of sub-mixed Hodge structures of the limit, and acts trivially on $T_1/T_0$. Since the base is a point, we make all algebraic choices and their conjugates over a fixed finite extension of $L$ that we enlarge to contain $\sqrt{-1}$.
+
+Because the arithmetic statement in \cite[Proposition~8.2]{Mono} is dyadic, we verify that the same construction works at the varying odd prime $\ell$. Following \cite[pp.~44--51]{Mono}, we first put smooth affine cohomology in even middle degree via products, Tate twists, and restriction. For an affine variety $A$ of even dimension $d$, the two open copies of $A$ on the central fiber of the pencil give the difference map from $H_c^d(A)$ by localization. We then specialize and project away from the ambient part to get the injection of \cite[p.~50]{Mono} twisted by $(d/2)$, while its dual gives the quotient that we need. Every step here commutes with Betti--\'etale comparison at every prime $\ell$.
+
+For specialization at any finite level, we take a power of the local parameter that kills the finite inertia on the punctured disk so the local system extends across the origin. Proper base change and adjunction from the full direct image to the direct image from the punctured disk define the map from the central fiber to the extended fiber, and we see by comparison that it matches Betti specialization in a sector. These maps stay compatible under further power pullbacks. Rotations fix the image.
+
+Since the base has characteristic zero, the finite-coefficient construction of \cite[p.~50]{Mono} works identically with $\mathbf Z/\ell^j$ coefficients. Once we pass first to the inverse limit and next to the fraction field, we form all rational projections, including the anti-invariant projection at $2$. For Tate twists we tensor using compatible choices of roots at the tangent vector. Changing those roots acts by inertia on the chain and trivially on $T_1/T_0$, and we adjoin those roots at each level to the variable data field.
+
+Thus $T_0\subset T_1$ are the same rational Betti subspaces at $2$ and at $\ell$. Once we intersect them with the free lattice of the seed, the consecutive quotients are torsion-free, so the short exact sequences stay exact modulo every $N$ and flat extension identifies these intersections with the saturated sublattices at each prime. A fixed cleared isomorphism to $\Lambda$ induces maps on finite quotients whose kernels and cokernels have bounded order. Given a cleared map $f$, we take the product with a cold target and quotient along
+\[
+  (x,y) \longmapsto f(x) + y
+\]
+as in \cite[p.~62]{Mono}, which realizes the pushforward at every level. From \cite[Lemma~5.1]{Mono} and \cite[\S4.1]{Pure}, the bounded indices add zero normalized cost. No projector with an even denominator needs to act on a dyadic quotient, and we combine the instructions on the $2$-primary and $\ell$-primary parts via the Chinese remainder theorem.
+
+\paragraph{Weights, frames, and the two markers.}
+We pick one common range that holds all weights and both Hodge flags on our seed, the limit, the chain $T_0\subset T_1$, $Y$, and both markers. In a weight-adapted basis, the moving frame of \cite[\S5.2a]{Mono} rescales weight $j$ by
+\begin{equation}\label{eq:moving-rescale}
+  2^{d_j} \;\asymp\; k^{-j/2},
+\end{equation}
+so all coordinate shifts in units $\log 2/r$ stay inside this range. Before we pick $\nu$, we choose $B_-,B_+$ large enough that after every such shift, the binary band $[-B_-,B_+]$ contains the resolution interval of \cite[Corollary~G.11]{AdComp}, as in \cite[\S9.2c]{Mono}.
+
+Next, the enlarged restriction of \cite[Lemma~4.2]{Pure} factors through the ordinary binary restriction as a further residue. Since the binary restriction preserves the full endpoint length difference, additivity and nonnegativity of the two graded increments show us that the enlarged restriction preserves it as well, so we apply the flag-interval argument of \cite[\S4.3]{Pure} on each shifted coordinate and on products. Because the factor of order $\ell$ lies wholly in the hot upper tail, the right endpoint of \cite[(5.3)]{Mono} moves to
+\begin{equation}\label{eq:enlarged-endpoint}
+  B_+ + \frac{1}{\nu}.
+\end{equation}
+Once we take $B_-$ large enough, we also make the leftmost unit interval $[-B_-,-B_-+1)$ cold for the row target.
+
+If we take an integral column from weight $w=2m$ with both flag indices zero, it respects the increasing weight filtration and both descending flags when we map to $Y$, and the same holds for an integral row from $Y$ to weight zero with both flag indices $h$. Since every entry from weight $j$ to weight $i$ satisfies $i\le j$, in moving coordinates \eqref{eq:moving-rescale} the extra multiplier is $O(k^{(i-j)/2})$. Thus the shear by a subpower map and its inverse both have norm $k^{o(1)}$ in moving coordinates, and we put \cite[\S9.2d]{Mono} together with the integral equivariance of \cite[Lemma~4.2]{Pure} to get both arrow claims. In particular, a column need not respect any splitting into pure weights.
+
+At the cusp $|z|=\exp(-Ck)$ in a bounded sector, we now build our two conditioned frames. For the first frame, we take the pure Hodge decomposition at $z$. In moving coordinates for the limit weights, \cite[\S9.3a]{Mono} gives us uniform bounds on the Hodge metric and its inverse, since on each primitive string the rescaled limiting flag and its conjugate are opposed while the rescaled polarization pairs opposite weights cleanly in the limit. A Hodge-orthonormal frame that is adapted to the pure decomposition is thus uniformly conditioned here. Once we put the two grid orientations back together with the active and dormant factors, we read off from \cite[\S9.3b]{Mono} the flag state carrying the actual Hodge flag in both slots, and \cite[Lemma~4.2]{Pure} preserves this under the enlarged restriction.
+
+For our second frame, we take the Deligne splitting of the limit and pick bases in its summands that are adapted to $T_0\subset T_1$. When we rescale columns by their weights, we get uniformly bounded matrices and inverses in moving coordinates by the same triangular bound. Set $\zeta=\log(z)/(2\pi i)$ and let $T$ be the monodromy logarithm. Since $|\zeta|=O(k)$ and $T$ lowers weights by $2$, both $\exp(\zeta T)$ and its inverse remain bounded in moving coordinates and leave $T_0$ and $T_1$ stable. Thus the nilpotent-orbit frame satisfies both conditioning bounds of \cite[Theorem~5.2(4)]{Mono}, also on $T_1$. From holomorphic extension of the untwisted flag and polynomial growth of the frame changes, the actual flag differs from the nilpotent orbit by
+\[
+  O\bigl(k^{a_0}\exp(-Ck)\bigr)
+\]
+for a fixed $a_0$. Once we take $C$ sufficiently large, we use \cite[Theorem~5.2(2)]{Mono} to replace the actual flag by the nilpotent orbit in both slots. Since $T$ vanishes on $T_1/T_0$, the residue there carries the required flags and is unchanged by extra monodromy turns, which finishes our cusp check of \cite[Theorem~5.4 and \S9.3]{Mono} under the enlarged restriction. On the auxiliary deformation disk the variation is constant. Its oscillation is zero.
+
+\paragraph{Uniform estimates and simultaneous selection.}
+Now we verify the remaining estimates of \cite[\S4.3, pp.~19--23]{Pure}, all of which apply to our fixed pure seed, where we build the measured Hodge object from a bounded number of arithmetic subgroup and quotient steps followed by the two prescribed residues. Each instruction uses a bounded number of generators, and the log cardinality per real coordinate divided by $r$ is $B_-+B_++1/\nu+o(1)$, so we get fixed bounds (which may depend on $\nu$) for calibration, clipping, and the block-row counts in the volume tests.
+
+If the seed has rank $d'$, the simultaneous frame cover has degree at most $N^{(d')^2}$. In the coefficient estimate, we use only ordinary vertices and the chosen cusp, where the fixed unipotent monodromy has order $1$ or $\ell$ modulo $\ell$ once $\ell>d'$. Thus we apply \cite[Proposition~3.2]{Pure} in the original local parameter and see that the weighted logarithmic radius losses from the $\ell$-marking satisfy
+\begin{equation}\label{eq:radius-loss}
+  \log\ell + \sum_{p\ne\ell} v_p\bigl(|\mathrm{GL}_{d'}(\mathbf F_\ell)|\bigr)\log p = O_{d'}(\log\ell).
+\end{equation}
+From \cite[\S H7a]{AdComp}, the dyadic marking adds $O(1+a+b)$. At each place, we take the smaller radius and bound the joint cost by their sum. Because the fixed vertices and punctures have bounded height, we deduce from the finite-cover calculation of \cite[\S4.3]{Pure} that the weighted coefficient slopes of \cite[Proposition~11.2]{Mono} sum to $O(1+\log k)$ up to a $k$-dependent offset. No subspace of the mixed limit enters any varying coefficient function.
+
+Since the punctured line has fixed hyperbolic area, we obtain from \cite[Theorem~G.12]{AdComp} the Lipschitz bound $\exp(O(k))$ and degree-normalized energy $o(r/k)$, both preserved under the enlarged restriction by \cite[Lemma~4.2]{Pure}. For calibration we use our fixed generators and pairings at the auxiliary smooth point, where the full-rank shear matrices have determinants prime to $\ell$ eventually and bounded dyadic losses. We therefore obtain the same vanishing calibration error $O(\eta+\varepsilon_k/\eta)$ as in \cite[\S4.3]{Pure}, where $\varepsilon_k\to 0$ and $\eta\to 0$ slowly. Our fixed chain $T_0\subset T_1$ adds only nonexpansive gradings and products with anchors, while on the auxiliary deformation disk our two measurements are finite subgroup and quotient instructions on the center.
+
+Let $\delta_k\ge k^{-1/2+\epsilon}$ be the smaller packet mass and fix $3/4<\beta_-<\beta_+<1$. Since $(1+\log k)/\delta_k\le k^{1/2}$ eventually, the height condition \cite[(10.1)]{Mono} with exponent $1/2$ holds. Fix any finite list $\mathcal F$ of retained test parameters (including both subgroup tests) and any tolerance $\tau\in(0,1]$. Once we take the upper limit in cloud size at fixed $k$ and replica count and next take the supremum over dyadic replica counts, any $k$-dependent coefficient offset drops out and we get the failure probability bound
+\begin{equation}\label{eq:conc-bound}
+  C_{\mathcal F}\,\tau^{-2}\,\frac{k^{1-\beta_-}}{\delta_k}\bigl(k^{-1}+(1+\log k)k^{-\beta_-}\bigr)
+  \;\ll_{\mathcal F}\; \tau^{-2}\,k^{3/2-2\beta_-}.
+\end{equation}
+Since $3/2-2\beta_- < 0$, the increasing-prefix selection of \cite[\S4.3]{Pure} gives common embeddings and grids with unboundedly many successful replica counts. We choose the generic exponent after the grids and the replica count after the calibration threshold. Once we apply the length estimate of \cite[\S4.3]{Pure} with the same caps and bounded normalized log cardinalities, we obtain a limiting error of $O(1/u+\xi)$ at reading time $u\ge 1$ and accuracy $\xi>0$. We send $\xi\to 0$ first and $u\to\infty$ next to get exact equality of both transported subgroup sizes. Since the arrow claims follow from the flags alone, we need no further tests. \qed
+
+\subsection{Proof of \texorpdfstring{Lemma~\ref{lem:affine-kernel}}{Lemma 2.3}}\label{subsec:app-lem23}
+
+\begin{proof}[Proof of Lemma~\ref{lem:affine-kernel}]
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_wire_contradiction.pdf}
+\caption{Normalized-size contradiction on the doubled wire in Lemma~\ref{lem:affine-kernel} along the longitudinal coordinate in units $\log 2/r$, where $r=\log k$ and $N=2^{a+b}\ell$. \textbf{(a)}~In the reference packet ($J\mapsto J$), the row-norm lower bound $> \ell^c$ on the annihilator separates marker boxes, so the weight-$w$ column arrow makes $(\Delta+J)/\Delta$ hot of size $2e\theta$. \textbf{(b)}~In the translated packet ($J\mapsto\rho_2(\gamma)J$), $\lambda$ kills $\Delta$ and sends $\rho_2(\gamma)J$ into the leftmost unit cold band $[-B_-,-B_-+1)$ with image of order $2^{s-t}$ per copy, so we get a size drop of at least $2\theta>0$ that contradicts equality of the two transported sizes from Lemma~\ref{lem:affine-transport}.}
+\label{fig:wire}
+\end{figure}
+We reduce to Lemma~\ref{lem:affine-transport} along the lines of \cite[Lemma~5.1]{Pure}, and we illustrate the resulting size contradiction on the doubled wire in Figure~\ref{fig:wire}. If $\lambda=0$, there is nothing to prove. Assume $\lambda\neq 0$, and suppose for contradiction that subspaces $\Delta_\ell\subseteq\Lambda/\ell\Lambda$ violate the conclusion along an infinite sequence of primes $\ell$.
+
+After we pass to subsequences, we choose a rational subspace $W=W_\ell\subseteq\ker\lambda$ of minimal dimension $e$ such that the reduction of $\Lambda_W=W\cap\Lambda$ contains $\Delta_\ell$ and $W$ has a $\mathbf Q$-basis of integral vectors of norm $\ell^{o(1)}$. To start, we take $W=\ker\lambda$ away from the finitely many primes dividing the content of $\lambda$. By successive primitive vector completions via B\'ezout operations in fixed rank, we extend this basis to a unimodular basis of $\Lambda$ adapted to $\Lambda_W$ whose matrix and inverse both have norm $\ell^{o(1)}$. Because $e$ is minimal, we obtain a constant $c\in(0,1)$ such that every nonzero integral row $\mu$ on $\Lambda_W$ killing $\Delta_\ell$ modulo $\ell$ obeys
+\begin{equation}\label{eq:row-norm}
+  \|\mu\| > \ell^c
+\end{equation}
+eventually. Here $c<1$ is automatic since multiples of $\ell$ vanish modulo $\ell$. If \eqref{eq:row-norm} failed along a subsequence with a subpower row $\mu$, we would get a smaller container from the primitive kernel of $\mu$, because the content of $\mu$ is prime to $\ell$ eventually.
+
+Over the fixed comparison extension of Lemma~\ref{lem:affine-transport}, a finite set of dyadic translates spans a lattice that contains $2^{b_0}((P\cap\Lambda^\vee)\otimes\mathbf Z_2)$ for a fixed integer $b_0\ge 0$. Because $W\not\subseteq P^\perp$, we find a vector in a fixed integral basis of $P\cap\Lambda^\vee$ that evaluates to a nonzero integer of absolute value $\ell^{o(1)}$ on one of our basis columns of $\Lambda_W$. Thus the smallest $2$-adic valuation $t$ among all translated rows on these columns satisfies
+\begin{equation}\label{eq:val-bound}
+  t = o(\log\ell),
+\end{equation}
+and we pick a translate $\lambda\rho_2(\gamma)$ that attains $t$.
+
+Now we choose $B_-,B_+$ as in Lemma~\ref{lem:affine-transport} with $B_+>w/2$, and we choose $\nu>0$ so that $\nu(B_-+w/2)<c/2$. Fixing $0<\theta<1/(4n^2)$, we set $s=\lfloor\theta\log_2 k\rfloor$. Once we enlarge $B_-$ initially if needed, we have $t<s<a$ eventually. Inside the doubled wire $(\Lambda/N\Lambda)^{\oplus 2}$ of Lemma~\ref{lem:affine-transport}, we embed $\Delta_\ell^{\oplus 2}$ via multiplication by $N/\ell$ ($\Lambda/\ell\Lambda\hookrightarrow\Lambda/N\Lambda$) and we embed $(\Lambda_W/2^s\Lambda_W)^{\oplus 2}$ via multiplication by $N/2^s$. We write $\Delta$ and $J$ for these two subgroups.
+
+Over a finite Galois data field that contains the comparison extension, we take the two packets of embeddings sending $J$ to $J$ and to $\rho_2(\gamma)J$, respectively. Both packets fix $\Delta$. Since the orbit of $J$ has size at most $2^{sn^2}$ and the comparison extension is fixed, both packets meet the mass condition of Lemma~\ref{lem:affine-transport}. In either packet, the difference between the normalized sizes of $\Delta+J$ and $\Delta$ is the normalized size of the image of $J$ in the quotient by $\Delta$.
+
+In the reference packet ($J\mapsto J$), we check that this quotient residue is hot of size $2e\theta$. From Lemma~\ref{lem:affine-transport}, the basis columns of $\Lambda_W$ give an arrow from the $e$-fold product of weight-$w$ markers. On the label group of this product, \eqref{eq:row-norm} says that the annihilator of $\Delta$ has no nonzero element of periodic sup norm at most $\ell^c$. On the other hand, the marker boxes have side length
+\begin{equation}\label{eq:box-side}
+  2^{a+\lfloor(w/2)\log_2 k\rfloor} = \ell^{\nu(B_-+w/2)+o(1)} \ll \ell^{c/2}.
+\end{equation}
+
+Thus the box-separation argument of \cite[\S5.1, reference packet]{Pure} applies. We partition the quotient by the annihilator into nearest-center cells of a maximal box-side separated set, and we lift each cell around its center within one box side. Each cell contains a ball of one third that radius, while the quotient is injective on local balls of twice the radius. When we read the cell together with the annihilator coordinate in this section, we get bounded conditional entropy in both directions relative to the box reading. By \cite[\S4.1]{Pure}, the two readings agree at vanishing normalized distance, so the quotient by $\Delta$ is hot on wires. Once we restrict to the image of $J$ along the column arrow, we obtain normalized size $2e\theta$.
+
+In the translated packet ($J\mapsto\rho_2(\gamma)J$), the row $\lambda$ kills $\Delta$ and therefore factors through the quotient by $\Delta$. On the translated subgroup $\rho_2(\gamma)J$, its image has order $2^{s-t}$ on each copy, and by \eqref{eq:val-bound} its hot size is
+\[
+  \lim \frac{2(s-t)\log 2}{r} = 2\theta > 0.
+\]
+If the translated quotient residue were hot, then conservation of normalized size would force its surjective pushforward under $\lambda$ to be hot as well. Yet Lemma~\ref{lem:affine-transport} tells us that $\lambda$ defines an arrow into the row target whose subgroup of order $2^s$ per coordinate is cold since $\theta<1$. The image therefore has normalized size zero. Because both subgroups have hot size $2e\theta$ and only a hot object attains that maximum, the translated difference is strictly smaller than $2e\theta$. That contradicts Lemma~\ref{lem:affine-transport}.
+\end{proof}
+
+{\small
+\begin{thebibliography}{AAA}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+
+\bibitem[An]{AndreAJ}
+Y.~Andr\'e, \emph{Mumford--Tate groups of mixed Hodge structures and
+the theorem of the fixed part}, Compositio Math.\ \textbf{82} (1992), 1--24,
+\href{https://www.numdam.org/item/CM_1992__82_1_1_0/}{Numdam}
+
+\bibitem[B]{Barez}
+S.~Barez, \emph{Mixed Mumford--Tate comparison at every prime from affine
+monodromy over $\mathbf Q$}, 2026,
+\href{https://hexagonmath.org/2612.04513}{Hexagon 2612.04513}
+
+\bibitem[CM]{CM}
+A.~Cadoret and B.~Moonen, \emph{Integral and adelic aspects of the
+Mumford--Tate conjecture}, J.~Inst.\ Math.\ Jussieu \textbf{19} (2020),
+no.~3, 869--890,
+\href{https://doi.org/10.1017/S1474748018000233}{doi:10.1017/S1474748018000233}
+
+\bibitem[Ch]{CharlesAJ}
+F.~Charles, \emph{On the zero locus of normal functions and the
+\'etale Abel--Jacobi map}, Int.\ Math.\ Res.\ Not.\ IMRN (2010),
+2283--2304, \href{https://doi.org/10.1093/imrn/rnp184}{doi:10.1093/imrn/rnp184}
+
+\bibitem[SGA]{CycleAJ}
+P.~Deligne, \emph{Cohomologie \'etale} (SGA~$4\frac12$),
+Lecture Notes in Math.\ \textbf{569}, Springer, 1977, expos\'e Cycle,
+\href{https://doi.org/10.1007/BFb0091516}{doi:10.1007/BFb0091516}
+
+\bibitem[De]{Deligne82}
+P.~Deligne, \emph{Hodge cycles on abelian varieties} (notes by J.~S.~Milne),
+in \emph{Hodge Cycles, Motives, and Shimura Varieties},
+Lecture Notes in Math.\ \textbf{900}, Springer, 1982, pp.~9--100,
+\href{https://doi.org/10.1007/978-3-540-38955-2_3}{doi:10.1007/978-3-540-38955-2\_3}
+
+\bibitem[EM]{EMAJ}
+P.~Eskandari and V.~K.~Murty, \emph{The fundamental group of an
+extension in a Tannakian category and the unipotent radical of the
+Mumford--Tate group of an open curve}, Pacific J.~Math.\ \textbf{325}
+(2023), no.~2, 255--279,
+\href{https://doi.org/10.2140/pjm.2023.325.255}{doi:10.2140/pjm.2023.325.255}
+(numbering follows the
+\href{https://newion.uwinnipeg.ca/~peskandari/On_the_fundamental_group_of_an_extension.pdf}{authors' version} )
+
+\bibitem[GP]{GP}
+W.~Gajda and S.~Petersen, \emph{Independence of $\ell$-adic Galois
+representations over function fields}, Compositio Math.\ \textbf{149}
+(2013), no.~7, 1091--1107,
+\href{https://doi.org/10.1112/S0010437X12000711}{doi:10.1112/S0010437X12000711}
+
+\bibitem[D]{Dyadic}
+D.~Goel, \emph{The Mumford--Tate conjecture holds at the prime 2 for
+mixed motives}, 2026,
+\href{https://hexagonmath.org/2612.04102}{Hexagon 2612.04102} and
+\href{https://doi.org/10.5281/zenodo.25394384}{doi:10.5281/zenodo.25394384}
+
+\bibitem[P]{Pure}
+D.~Goel, \emph{The integral Mumford--Tate conjecture holds across all
+primes; arithmetic Brauer groups are finite}, 2026,
+\href{https://doi.org/10.5281/zenodo.25458407}{doi:10.5281/zenodo.25458407}
+
+\bibitem[Ja]{JannsenAJ}
+U.~Jannsen, \emph{Mixed motives and algebraic $K$-theory},
+Lecture Notes in Math.\ \textbf{1400}, Springer, 1990,
+\href{https://doi.org/10.1007/BFb0085080}{doi:10.1007/BFb0085080}
+
+\bibitem[J]{Jossen}
+P.~Jossen, \emph{On the Mumford--Tate conjecture for 1-motives},
+Invent.\ Math.\ \textbf{195} (2014), no.~2, 393--439,
+\href{https://doi.org/10.1007/s00222-013-0459-y}{doi:10.1007/s00222-013-0459-y}
+
+\bibitem[LL]{AffineLL}
+C.~D. Long and A.-A. Le Blanc,
+\emph{A relative Grothendieck--Andr\'e period theorem for arbitrary
+mixed Nori motives}, December 2026,
+\href{https://hexagonmath.org/2612.01663}{Hexagon 2612.01663}
+
+\bibitem[Mo]{Moonen17}
+B.~Moonen, \emph{Families of motives and the Mumford--Tate conjecture},
+Milan J.~Math.\ \textbf{85} (2017), no.~2, 257--307,
+\href{https://doi.org/10.1007/s00032-017-0273-x}{doi:10.1007/s00032-017-0273-x}
+
+\bibitem[Mu]{Mumford66}
+D.~Mumford, \emph{Families of abelian varieties},
+in \emph{Algebraic Groups and Discontinuous Subgroups} (Boulder, CO, 1965),
+Proc.\ Sympos.\ Pure Math., vol.~9, Amer.\ Math.\ Soc., Providence, RI,
+1966, pp.~347--351,
+\href{https://doi.org/10.1090/pspum/009/0206003}{doi:10.1090/pspum/009/0206003}
+
+\bibitem[AC]{AdComp}
+OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations},
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{11 December 2026 preprint}
+
+\bibitem[PC]{Archive}
+OpenAI, \emph{Arithmetic tensor geometry, periods and transcendence},
+2026, Lean formalization archive:
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence}{source archive}\enspace\textperiodcentered\enspace
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/PeriodComparison.lean#L557-L561}{assembled comparison}\enspace\textperiodcentered\enspace
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/Realization/Actual.lean#L23-L52}{geometric action}\enspace\textperiodcentered\enspace
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/G/NativeDefs.lean#L59-L63}{monodromy statement}
+
+\bibitem[MP]{Mono}
+OpenAI, \emph{Monodromy and algebraic relations among periods},
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{11 December 2026 preprint}
+
+\bibitem[Se72]{Serre72}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini
+des courbes elliptiques}, Invent.\ Math.\ \textbf{15} (1972), 259--331,
+\href{https://doi.org/10.1007/BF01405086}{doi:10.1007/BF01405086}
+
+\bibitem[Se94]{Serre94}
+J.-P.~Serre, \emph{Propri\'et\'es conjecturales des groupes de Galois
+motiviques et des repr\'esentations $\ell$-adiques},
+in \emph{Motives} (Seattle, WA, 1991), Proc.\ Sympos.\ Pure Math.,
+vol.~55, Part~1, Amer.\ Math.\ Soc., Providence, RI, 1994, pp.~377--400,
+\href{https://doi.org/10.1090/pspum/055.1/1265537}{doi:10.1090/pspum/055.1/1265537}
+
+\end{thebibliography}
+}
+
+\end{document}
